@@ -1,168 +1,6 @@
 {
-  "actualizado": "2026-11-04",
+  "actualizado": "2026-12-01",
   "curiosidades": [
-    {
-      "fecha": "2026-11-04",
-      "tema": "Espacio",
-      "titulo": "Días más largos que años",
-      "texto": "Venus tarda unos 243 días terrestres en girar sobre sí misma y solo 225 en dar la vuelta al Sol: su día dura más que su año."
-    },
-    {
-      "fecha": "2026-11-05",
-      "tema": "Animales",
-      "titulo": "Tres corazones",
-      "texto": "Los pulpos tienen tres corazones y sangre azul, porque transportan el oxígeno con hemocianina, que lleva cobre en lugar de hierro."
-    },
-    {
-      "fecha": "2026-11-06",
-      "tema": "Historia",
-      "titulo": "La torre provisional",
-      "texto": "La Torre Eiffel se levantó para la Exposición Universal de 1889 y debía desmontarse a los 20 años. La salvó su uso como antena de radio."
-    },
-    {
-      "fecha": "2026-11-07",
-      "tema": "Valencia",
-      "titulo": "La Lonja",
-      "texto": "La Lonja de la Seda de Valencia, gótico civil del siglo XV, es Patrimonio de la Humanidad desde 1996."
-    },
-    {
-      "fecha": "2026-11-08",
-      "tema": "Cuerpo",
-      "titulo": "Huesos que se fusionan",
-      "texto": "Un adulto tiene 206 huesos, pero un bebé nace con unos 300: muchos se van fusionando al crecer."
-    },
-    {
-      "fecha": "2026-11-09",
-      "tema": "Espacio",
-      "titulo": "Luz con retraso",
-      "texto": "La luz del Sol tarda unos 8 minutos y 20 segundos en llegar a la Tierra: siempre lo ves como era hace 8 minutos."
-    },
-    {
-      "fecha": "2026-11-10",
-      "tema": "Lenguaje",
-      "titulo": "Las cinco vocales",
-      "texto": "«Murciélago» contiene las cinco vocales. «Euforia» también, y solo tiene siete letras."
-    },
-    {
-      "fecha": "2026-11-11",
-      "tema": "Animales",
-      "titulo": "Rosa por lo que comen",
-      "texto": "Los flamencos son rosas por los carotenoides de las algas y los pequeños crustáceos que comen. Sin ellos se vuelven blanquecinos."
-    },
-    {
-      "fecha": "2026-11-12",
-      "tema": "Historia",
-      "titulo": "La guerra más corta",
-      "texto": "La guerra anglo-zanzibariana de 1896 duró menos de una hora. Es la guerra más corta registrada."
-    },
-    {
-      "fecha": "2026-11-13",
-      "tema": "Espacio",
-      "titulo": "Huellas eternas",
-      "texto": "Las huellas de los astronautas en la Luna pueden durar millones de años: allí no hay viento ni lluvia que las borre."
-    },
-    {
-      "fecha": "2026-11-14",
-      "tema": "Comida",
-      "titulo": "La miel no caduca",
-      "texto": "La miel bien cerrada prácticamente no se estropea: se ha encontrado miel comestible en tumbas del antiguo Egipto."
-    },
-    {
-      "fecha": "2026-11-15",
-      "tema": "Valencia",
-      "titulo": "Tribunal de las Aguas",
-      "texto": "Cada jueves a mediodía el Tribunal de las Aguas se reúne en la puerta de los Apóstoles de la Catedral. Es Patrimonio Inmaterial de la UNESCO."
-    },
-    {
-      "fecha": "2026-11-16",
-      "tema": "Ciencia",
-      "titulo": "Efecto Mpemba",
-      "texto": "En ciertas condiciones el agua caliente puede congelarse antes que la fría. Se llama efecto Mpemba y los científicos aún lo debaten."
-    },
-    {
-      "fecha": "2026-11-17",
-      "tema": "Animales",
-      "titulo": "Dormilones",
-      "texto": "Los koalas duermen entre 18 y 22 horas al día: su dieta de eucalipto les da muy poca energía."
-    },
-    {
-      "fecha": "2026-11-18",
-      "tema": "Tecnología",
-      "titulo": "El primer SMS",
-      "texto": "El primer SMS se envió en diciembre de 1992 desde un ordenador a un móvil y decía «Merry Christmas»."
-    },
-    {
-      "fecha": "2026-11-19",
-      "tema": "Cuerpo",
-      "titulo": "100.000 latidos",
-      "texto": "Tu corazón late unas 100.000 veces al día: más de 2.500 millones de veces a lo largo de una vida."
-    },
-    {
-      "fecha": "2026-11-20",
-      "tema": "Geografía",
-      "titulo": "Más ancha que la Luna",
-      "texto": "Australia mide unos 4.000 km de este a oeste; la Luna tiene unos 3.474 km de diámetro."
-    },
-    {
-      "fecha": "2026-11-21",
-      "tema": "Historia",
-      "titulo": "Cleopatra y la Luna",
-      "texto": "Cleopatra vivió más cerca en el tiempo de la llegada a la Luna que de la construcción de la Gran Pirámide de Guiza."
-    },
-    {
-      "fecha": "2026-11-22",
-      "tema": "Deporte",
-      "titulo": "42,195 km",
-      "texto": "La maratón mide 42,195 km desde los Juegos de Londres 1908, cuando se alargó para que acabara frente al palco real."
-    },
-    {
-      "fecha": "2026-11-23",
-      "tema": "Animales",
-      "titulo": "Mejores amigas",
-      "texto": "Las vacas forman vínculos: un estudio vio que se estresan menos cuando están con su compañera preferida."
-    },
-    {
-      "fecha": "2026-11-24",
-      "tema": "Espacio",
-      "titulo": "Más que arena",
-      "texto": "Se estima que en el universo observable hay más estrellas que granos de arena en todas las playas de la Tierra."
-    },
-    {
-      "fecha": "2026-11-25",
-      "tema": "Lenguaje",
-      "titulo": "Robot",
-      "texto": "«Robot» viene del checo «robota», trabajo forzado. Se usó por primera vez en la obra de teatro R.U.R. de Karel Čapek, en 1920."
-    },
-    {
-      "fecha": "2026-11-26",
-      "tema": "Ciencia",
-      "titulo": "Plátanos radiactivos",
-      "texto": "Los plátanos son un poco radiactivos por su potasio-40. Harían falta millones para que fuera peligroso."
-    },
-    {
-      "fecha": "2026-11-27",
-      "tema": "Valencia",
-      "titulo": "Arroz de la Albufera",
-      "texto": "El cultivo de arroz en la Albufera viene de época musulmana. Sin esos arrozales no existiría la paella."
-    },
-    {
-      "fecha": "2026-11-28",
-      "tema": "Animales",
-      "titulo": "Marcha atrás",
-      "texto": "Los colibríes son las únicas aves capaces de volar hacia atrás de forma sostenida."
-    },
-    {
-      "fecha": "2026-11-29",
-      "tema": "Historia",
-      "titulo": "Vikingos sin cuernos",
-      "texto": "Los vikingos no llevaban cascos con cuernos: es una imagen del siglo XIX que popularizó la ópera."
-    },
-    {
-      "fecha": "2026-11-30",
-      "tema": "Cuerpo",
-      "titulo": "Uñas a dos velocidades",
-      "texto": "Las uñas de las manos crecen bastante más rápido que las de los pies."
-    },
     {
       "fecha": "2026-12-01",
       "tema": "Espacio",
@@ -348,6 +186,192 @@
       "tema": "Tradición",
       "titulo": "Las doce uvas",
       "texto": "Las uvas de Nochevieja se popularizaron a principios del siglo XX. Una explicación habla de un excedente de uva en 1909."
+    },
+    {
+      "fecha": "2027-01-01",
+      "tema": "Tradición",
+      "titulo": "Año Nuevo en enero",
+      "texto": "Los romanos empezaban el año en marzo; desde el 153 a. C. los cónsules asumían el cargo el 1 de enero, y esa fecha acabó imponiéndose como inicio del año."
+    },
+    {
+      "fecha": "2027-01-02",
+      "tema": "Espacio",
+      "titulo": "Perihelio en invierno",
+      "texto": "A inicios de enero la Tierra está más cerca del Sol (unos 147 millones de km) y aun así es invierno en el norte: las estaciones dependen de la inclinación, no de la distancia."
+    },
+    {
+      "fecha": "2027-01-03",
+      "tema": "Animales",
+      "titulo": "Un corazón a mil",
+      "texto": "En pleno vuelo, el corazón de un colibrí puede latir más de 1.000 veces por minuto; el de una persona en reposo, unas 60 o 70."
+    },
+    {
+      "fecha": "2027-01-04",
+      "tema": "Ciencia",
+      "titulo": "Cuadrántidas",
+      "texto": "A inicios de enero llega el máximo de las Cuadrántidas, una lluvia de meteoros. Su nombre viene de una constelación, el Cuadrante Mural, que ya no es oficial."
+    },
+    {
+      "fecha": "2027-01-05",
+      "tema": "Tradición",
+      "titulo": "Cabalgata más antigua",
+      "texto": "La cabalgata de Reyes de Alcoy, en Alicante, se celebra desde 1885 y se considera la más antigua de España."
+    },
+    {
+      "fecha": "2027-01-06",
+      "tema": "Tradición",
+      "titulo": "Roscón de Reyes",
+      "texto": "El roscón, con su sorpresa y su haba escondidas, suele relacionarse con las Saturnales romanas, aunque su origen exacto se debate entre historiadores."
+    },
+    {
+      "fecha": "2027-01-07",
+      "tema": "Cuerpo",
+      "titulo": "El récord del hipo",
+      "texto": "El estadounidense Charles Osborne tuvo hipo seguido desde 1922 hasta 1990, unos 68 años. El hipo es un espasmo del diafragma y un cierre brusco de la glotis."
+    },
+    {
+      "fecha": "2027-01-08",
+      "tema": "Ciencia",
+      "titulo": "Las lunas de Galileo",
+      "texto": "En enero de 1610 Galileo vio puntos de luz junto a Júpiter y noches después entendió que eran lunas que lo orbitaban: una prueba contra el geocentrismo."
+    },
+    {
+      "fecha": "2027-01-09",
+      "tema": "Animales",
+      "titulo": "Pingüinos en rotación",
+      "texto": "Los pingüinos emperador se apiñan para resistir el frío antártico y van rotando: los de fuera pasan al centro, así todos comparten el calor."
+    },
+    {
+      "fecha": "2027-01-10",
+      "tema": "Geografía",
+      "titulo": "Un lago bajo el hielo",
+      "texto": "El lago Vostok, en la Antártida, está bajo unos 4 km de hielo y se estima que lleva aislado millones de años. Es uno de los grandes lagos subglaciares."
+    },
+    {
+      "fecha": "2027-01-11",
+      "tema": "Lenguaje",
+      "titulo": "Arabismos",
+      "texto": "Se estima que unas 4.000 palabras del español proceden del árabe: aceite, azúcar, almohada, alcalde o ajedrez. La cifra exacta depende de cómo se cuente."
+    },
+    {
+      "fecha": "2027-01-12",
+      "tema": "Valencia",
+      "titulo": "La Albufera",
+      "texto": "Es una laguna costera de agua dulce separada del mar por la Devesa, una barra de arena. Se declaró parque natural en 1986 y está a pocos km de Valencia."
+    },
+    {
+      "fecha": "2027-01-13",
+      "tema": "Comida",
+      "titulo": "Azafrán",
+      "texto": "Es una de las especias más caras: según estimaciones habituales se necesitan unas 150.000 flores para un kilo, y sus hebras se recogen a mano."
+    },
+    {
+      "fecha": "2027-01-14",
+      "tema": "Tecnología",
+      "titulo": "Presentación del iPhone",
+      "texto": "El 9 de enero de 2007 Steve Jobs presentó el primer iPhone en San Francisco. Salió a la venta ese mismo año, en junio, en Estados Unidos."
+    },
+    {
+      "fecha": "2027-01-15",
+      "tema": "Cuerpo",
+      "titulo": "Saliva diaria",
+      "texto": "Producimos entre 0,5 y 1,5 litros de saliva al día. Ayuda a digerir, protege los dientes y casi desaparece mientras dormimos."
+    },
+    {
+      "fecha": "2027-01-16",
+      "tema": "Deporte",
+      "titulo": "Maratón más antiguo",
+      "texto": "El maratón de Boston se corre desde 1897 y es el maratón anual más antiguo del mundo. Se inspiró en el maratón de los Juegos de Atenas de 1896."
+    },
+    {
+      "fecha": "2027-01-17",
+      "tema": "Tradición",
+      "titulo": "Sant Antoni",
+      "texto": "Cada 17 de enero la Comunitat Valenciana celebra Sant Antoni con hogueras y la bendición de los animales, una tradición muy viva en muchos pueblos."
+    },
+    {
+      "fecha": "2027-01-18",
+      "tema": "Animales",
+      "titulo": "Huellas de koala",
+      "texto": "Los koalas tienen huellas dactilares muy parecidas a las humanas, tanto que bajo el microscopio cuesta distinguirlas. Es un caso de evolución convergente."
+    },
+    {
+      "fecha": "2027-01-19",
+      "tema": "Lenguaje",
+      "titulo": "Poe nació en 1809",
+      "texto": "El 19 de enero de 1809 nació Edgar Allan Poe, autor de «El cuervo» (1845). Muchos lo consideran el creador del relato de detectives."
+    },
+    {
+      "fecha": "2027-01-20",
+      "tema": "Ciencia",
+      "titulo": "El hielo flota",
+      "texto": "Al congelarse, el agua aumenta su volumen en torno a un 9 %. Por eso el hielo es menos denso y flota, algo poco común entre las sustancias."
+    },
+    {
+      "fecha": "2027-01-21",
+      "tema": "Historia",
+      "titulo": "Primer submarino nuclear",
+      "texto": "El 21 de enero de 1954 se botó el USS Nautilus, primer submarino de propulsión nuclear. Podía sumergirse semanas sin repostar."
+    },
+    {
+      "fecha": "2027-01-22",
+      "tema": "Geografía",
+      "titulo": "Un desierto helado",
+      "texto": "La Antártida es el mayor desierto del planeta, con unos 14 millones de km², porque casi no recibe precipitaciones, aunque lo que cae es nieve."
+    },
+    {
+      "fecha": "2027-01-23",
+      "tema": "Cuerpo",
+      "titulo": "Parpadeos",
+      "texto": "Una persona parpadea unas 15 a 20 veces por minuto de media. Al leer o mirar una pantalla parpadeamos menos, y por eso se secan los ojos."
+    },
+    {
+      "fecha": "2027-01-24",
+      "tema": "Animales",
+      "titulo": "El baile de las abejas",
+      "texto": "Las abejas melíferas comunican dónde hay flores con la «danza del 8»: el ángulo y la duración del movimiento indican la dirección y la distancia."
+    },
+    {
+      "fecha": "2027-01-25",
+      "tema": "Deporte",
+      "titulo": "Juegos de Invierno",
+      "texto": "El 25 de enero de 1924 empezaron en Chamonix, Francia, los primeros Juegos Olímpicos de Invierno, con 16 países y 258 atletas."
+    },
+    {
+      "fecha": "2027-01-26",
+      "tema": "Valencia",
+      "titulo": "Torres de Serranos",
+      "texto": "Estas torres góticas, de finales del siglo XIV, eran la puerta principal de la antigua muralla de Valencia y hoy siguen siendo uno de sus símbolos."
+    },
+    {
+      "fecha": "2027-01-27",
+      "tema": "Historia",
+      "titulo": "Mozart, niño prodigio",
+      "texto": "Wolfgang Amadeus Mozart nació el 27 de enero de 1756 en Salzburgo. Según se cuenta, empezó a componer a los cinco años."
+    },
+    {
+      "fecha": "2027-01-28",
+      "tema": "Espacio",
+      "titulo": "Challenger",
+      "texto": "El 28 de enero de 1986 el transbordador Challenger se desintegró 73 segundos tras despegar. La investigación señaló una junta tórica dañada por el frío."
+    },
+    {
+      "fecha": "2027-01-29",
+      "tema": "Animales",
+      "titulo": "Axolote regenerador",
+      "texto": "El axolote, anfibio mexicano, regenera patas, cola y parte del corazón sin cicatriz. En libertad está en peligro crítico y vive solo en Xochimilco."
+    },
+    {
+      "fecha": "2027-01-30",
+      "tema": "Ciencia",
+      "titulo": "Velocidad de escape",
+      "texto": "Para salir de la gravedad terrestre un cohete debe alcanzar unos 11,2 km/s, casi 40.000 km/h, sin contar el rozamiento del aire."
+    },
+    {
+      "fecha": "2027-01-31",
+      "tema": "Lenguaje",
+      "titulo": "Enero viene de Jano",
+      "texto": "«Enero» viene del latín Ianuarius, mes de Jano, dios romano de las puertas y los comienzos, que se representaba con dos caras."
     }
   ]
 }
