@@ -1,261 +1,39 @@
 {
-  "semana": 48,
-  "desde": "2026-11-23",
-  "hasta": "2026-11-27",
-  "origen": "Imagen del plan semanal de Hyrox Training Club",
-  "criterio_cargas": "Cuando el plan indica hombre/mujer (12/10 cal), se usa el valor de hombre",
+  "semana": 49,
+  "desde": "2026-11-30",
+  "hasta": "2026-12-04",
   "sesiones": [
     {
-      "dia": "lunes",
-      "fecha": "2026-11-23",
-      "nombre": "AMRAP 8' x 4 zonas",
-      "bloques": [
-        {
-          "nombre": "Zona 1",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 480
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "12 Cal Ski",
-            "200 m Run rápido"
-          ]
-        },
-        {
-          "nombre": "Zona 2",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 480
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "30 m Backward Sled Drag",
-            "200 m Run rápido"
-          ]
-        },
-        {
-          "nombre": "Zona 3",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 480
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "12 DB Alternating Hang Clean",
-            "12 DB Push Press",
-            "10 Burpees Over DB"
-          ]
-        },
-        {
-          "nombre": "Zona 4",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 480
-          },
-          "descanso_s": 0,
-          "ejercicios": [
-            "16 KB Russian Swings",
-            "12/12 KB Gorilla Row",
-            "20 m KB Overhead Carry"
-          ]
-        }
-      ]
-    },
-    {
-      "dia": "martes",
-      "fecha": "2026-11-24",
-      "nombre": "Every 3' x 5 (A y B)",
-      "parejas": true,
-      "bloques": [
-        {
-          "nombre": "Bloque A",
-          "timer": {
-            "tipo": "intervalo",
-            "cada_s": 180,
-            "rondas": 5
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "10 Barbell Front Squat, repartidos 5/5",
-            "16 DB Romanian Deadlift, repartidos 8/8",
-            "20 Box Step Downs, repartidos 10/10"
-          ]
-        },
-        {
-          "nombre": "Bloque B",
-          "timer": {
-            "tipo": "intervalo",
-            "cada_s": 180,
-            "rondas": 5
-          },
-          "descanso_s": 0,
-          "ejercicios": [
-            "12 Barbell Bench Press, repartidos 6/6",
-            "16 DB Bent Over Row, repartidos 8/8",
-            "20 DB Floor Press, repartidos 10/10"
-          ]
-        }
-      ]
-    },
-    {
       "dia": "miercoles",
-      "fecha": "2026-11-25",
-      "nombre": "E2MOM x3 + AMRAP 6' x2",
+      "fecha": "2026-12-02",
+      "nombre": "Mini HYROX for time",
       "bloques": [
         {
-          "nombre": "1 Echo",
+          "nombre": "For time (tope 40')",
           "timer": {
-            "tipo": "intervalo",
-            "cada_s": 120,
-            "rondas": 3
+            "tipo": "cuenta_atras",
+            "duracion_s": 2400,
+            "contar_rondas": true
           },
-          "descanso_s": 60,
+          "descanso_s": null,
           "ejercicios": [
-            "12 Cal Echo",
-            "8 Box Jump Overs"
-          ]
-        },
-        {
-          "nombre": "2 Sandbag",
-          "timer": {
-            "tipo": "intervalo",
-            "cada_s": 120,
-            "rondas": 3
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "12 Sandbag Front Loaded Good Mornings",
-            "20 m Shoulder Carry"
-          ]
-        },
-        {
-          "nombre": "3 Row",
-          "timer": {
-            "tipo": "intervalo",
-            "cada_s": 120,
-            "rondas": 3
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "12 Cal Row",
-            "8 Burpees to Target"
-          ]
-        },
-        {
-          "nombre": "4 Bulgarian Bag",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 360
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "12 Spins",
-            "10/10 Rotational Lunges"
-          ]
-        },
-        {
-          "nombre": "5 Bodyweight",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 360
-          },
-          "descanso_s": 0,
-          "ejercicios": [
-            "12 Hand Release Push Ups",
-            "16 Alternating V-Ups",
-            "20 m Bear Crawl"
-          ]
-        }
-      ]
-    },
-    {
-      "dia": "jueves",
-      "fecha": "2026-11-26",
-      "nombre": "AMRAP 17' x 2 parejas",
-      "parejas": true,
-      "bloques": [
-        {
-          "nombre": "AMRAP 17' A",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 1020
-          },
-          "descanso_s": 120,
-          "ejercicios": [
-            "40 m Sled Push",
-            "40 m Sled Drag hacia delante, con cuerda",
-            "350 m Run juntos, rápido",
-            "20 Wall Balls"
-          ]
-        },
-        {
-          "nombre": "AMRAP 17' B",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 1020
-          },
-          "descanso_s": 0,
-          "ejercicios": [
-            "30 Cal Row o Ski",
-            "350 m Run juntos, rápido",
-            "30 Box Step Overs",
-            "20 Synchro Burpees"
-          ]
-        }
-      ]
-    },
-    {
-      "dia": "viernes",
-      "fecha": "2026-11-27",
-      "nombre": "Carrera: velocidad y ritmo",
-      "deporte": "carrera",
-      "bloques": [
-        {
-          "nombre": "A Velocidad",
-          "timer": {
-            "tipo": "intervalo",
-            "cada_s": 120,
-            "rondas": 6
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "6 x 200 m Run"
-          ]
-        },
-        {
-          "nombre": "B Ritmo fuerte",
-          "timer": {
-            "tipo": "intervalo",
-            "cada_s": 180,
-            "rondas": 5
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "5 x 350 m Run"
-          ]
-        },
-        {
-          "nombre": "C Resistencia a la velocidad",
-          "timer": {
-            "tipo": "intervalo",
-            "cada_s": 360,
-            "rondas": 3
-          },
-          "descanso_s": 0,
-          "ejercicios": [
-            "3 x 700 m Run"
+            "600 m Run",
+            "1000 m SkiErg",
+            "600 m Run",
+            "50 m Sled Push",
+            "600 m Run",
+            "50 m Sled Pull",
+            "600 m Run",
+            "60 m Burpee Broad Jump",
+            "600 m Run",
+            "1000 m Row"
           ]
         }
       ]
     }
   ],
   "dudas": [
-    "Viernes: se siguen las salidas (12' + 15' + 18'), no los 12' de cada titulo, decidido por el usuario.",
-    "Martes, miercoles y viernes: 1' de descanso entre bloques/zonas, decidido por el usuario.",
-    "Lunes: 'AMRAP 8' por zona, 1' de rest' interpretado como 4 AMRAP de 8' con 60 s de descanso entre zonas (0 tras la ultima).",
-    "Jueves: '30/24 Cal Row o Ski' usa 30 (valor de hombre); queda 'Row o Ski' sin elegir. 2' REST entre AMRAP puesto como descanso_s 120 del primer bloque.",
-    "Viernes B: 5 x 3' = 15', no cuadra con los 12' indicados; se siguen las salidas (cada 3', 5 rondas).",
-    "Viernes C: 3 x 6' = 18', no cuadra con los 12' indicados; se siguen las salidas (cada 6', 3 rondas)."
+    "Miercoles: for time sin crono hacia arriba; cuenta atras con tope de 40' y LAP para pasar de paso, decidido por el usuario.",
+    "'60 m burpees' interpretado como 60 m de Burpee Broad Jump."
   ]
 }
