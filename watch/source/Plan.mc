@@ -67,6 +67,9 @@ module Plan {
                 focus = i;
             }
         }
+        var milan = Simulacro.milan();
+        var hecho = Simulacro.raceResult(milan);
+        menu.addItem(new WatchUi.MenuItem(milan["titulo"], hecho != null ? "Meta · " + Simulacro.fmt(hecho["total"]) : milan["sub"], :milan, {}));
         menu.addItem(new WatchUi.MenuItem("Simulacro HYROX", "8 km + 8 estaciones", :simulacro, {}));
         menu.addItem(new WatchUi.MenuItem("Actualizar plan", status, :sync, {}));
         menu.setFocus(focus);
@@ -190,8 +193,8 @@ class PlanMenuDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
 
-        if (id == :simulacro) {
-            var sim = new SimView();
+        if (id == :simulacro || id == :milan) {
+            var sim = new SimView(id == :milan ? Simulacro.milan() : null);
             WatchUi.pushView(sim, new SimDelegate(sim), WatchUi.SLIDE_LEFT);
             return;
         }

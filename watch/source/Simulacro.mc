@@ -27,6 +27,16 @@ module Simulacro {
     ];
     const BEST_KEY = "simBest";   // {"total" => ms, "splits" => [ms...]}
 
+    // Carrera oficial: mismo recorrido que el simulacro, con su propia marca guardada.
+    function milan() {
+        return {"titulo" => "HYROX Milan", "sub" => "Doubles · sáb 5 dic", "key" => "raceMilan"};
+    }
+
+    function raceResult(race) {
+        var r = Application.Storage.getValue(race["key"]);
+        return r instanceof Lang.Dictionary ? r : null;
+    }
+
     function best() {
         var b = Application.Storage.getValue(BEST_KEY);
         return b instanceof Lang.Dictionary ? b : null;
@@ -71,9 +81,11 @@ class SimView extends WatchUi.View {
     var lastDist;
     var summary;
     var donePage;
+    var race;        // null = simulacro; si no, carrera oficial (Simulacro.milan())
 
-    function initialize() {
+    function initialize(aRace) {
         View.initialize();
+        race = aRace;
         state = READY;
         idx = 0;
         splits = [];
@@ -144,10 +156,14 @@ class SimView extends WatchUi.View {
         }
     }
 
+    function title() {
+        return race != null ? race["titulo"] : "Simulacro HYROX";
+    }
+
     function begin() {
         Sensor.setEnabledSensors([Sensor.SENSOR_HEARTRATE]);
         Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
-        session = ActivityRecording.createSession({:name => "Simulacro HYROX", :sport => Activity.SPORT_HIIT, :subSport => Activity.SUB_SPORT_GENERIC});
+        session = ActivityRecording.createSession({:name => title(), :sport => Activity.SPORT_HIIT, :subSport => Activity.SUB_SPORT_GENERIC});
         field = session.createField("tramo", 0, FitContributor.DATA_TYPE_STRING, {:mesgType => FitContributor.MESG_TYPE_LAP, :count => 32});
         session.start();
         accum = 0;
@@ -206,7 +222,14 @@ class SimView extends WatchUi.View {
         closeRecording();
         var total = accum;
         result = "Guardado";
-        if (complete) {
+        if (complete && race != null) {
+            Application.Storage.setValue(race["key"], {"total" => total, "splits" => splits});
+            var sb = Simulacro.best();
+            result = "¡Meta! " + race["titulo"];
+            if (sb != null) {
+                result = "¡Meta! " + Simulacro.fmtDelta(total - sb["total"]) + " vs simulacro";
+            }
+        } else if (complete) {
             var b = Simulacro.best();
             if (b == null || total < b["total"]) {
                 Application.Storage.setValue(Simulacro.BEST_KEY, {"total" => total, "splits" => splits});
@@ -219,7 +242,7 @@ class SimView extends WatchUi.View {
         if (!complete && idx < Simulacro.TRAMOS.size() && total - segStart > 1000) {
             recordSeg(total - segStart);
         }
-        summary = ResumenEntreno.build("Simulacro HYROX", result, total, segs);
+        summary = ResumenEntreno.build(title(), result, total, segs);
         donePage = 0;
         vibrate(1000);
     }
@@ -302,6 +325,16 @@ class SimView extends WatchUi.View {
         var gray = Graphics.COLOR_LT_GRAY;
         var b = Simulacro.best();
 
+        if (state == READY && race != null) {
+            var done = Simulacro.raceResult(race);
+            text(dc, h * 0.24, Graphics.FONT_SMALL, "HYROX", 0xFFC93C);
+            text(dc, h * 0.34, Graphics.FONT_MEDIUM, "Milan", white);
+            text(dc, h * 0.47, Graphics.FONT_XTINY, race["sub"], gray);
+            text(dc, h * 0.56, Graphics.FONT_XTINY, done != null ? "Tu marca: " + Simulacro.fmt(done["total"]) : (b != null ? "Ref. simulacro: " + Simulacro.fmt(b["total"]) : "8 km + 8 estaciones"), gray);
+            text(dc, h * 0.70, Graphics.FONT_XTINY, "BACK cierra cada tramo", white);
+            text(dc, h * 0.78, Graphics.FONT_XTINY, "START para empezar", white);
+            return;
+        }
         if (state == READY) {
             text(dc, h * 0.24, Graphics.FONT_SMALL, "Simulacro", 0x00E5A8);
             text(dc, h * 0.34, Graphics.FONT_MEDIUM, "HYROX", white);
@@ -336,7 +369,7 @@ class SimView extends WatchUi.View {
         // Comparación con el mismo tramo del récord
         if (b != null && b["splits"] instanceof Lang.Array && idx < b["splits"].size()) {
             var d = seg - b["splits"][idx];
-            text(dc, h * 0.6, Graphics.FONT_TINY, Simulacro.fmtDelta(d) + " vs récord", d <= 0 ? 0x2ECC71 : 0xFF5C5C);
+            text(dc, h * 0.6, Graphics.FONT_TINY, Simulacro.fmtDelta(d) + (race != null ? " vs simulacro" : " vs récord"), d <= 0 ? 0x2ECC71 : 0xFF5C5C);
         }
 
         // En carrera: metros del tramo y ritmo
