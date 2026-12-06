@@ -193,6 +193,13 @@ class PlanMenuDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
 
+        // Carrera ya terminada: se ven los parciales y no se puede volver a empezar.
+        if (id == :milan && Simulacro.raceResult(Simulacro.milan()) != null) {
+            var pv = new ParcialesView(Simulacro.milan());
+            WatchUi.pushView(pv, new ParcialesDelegate(pv), WatchUi.SLIDE_LEFT);
+            return;
+        }
+
         if (id == :simulacro || id == :milan) {
             var sim = new SimView(id == :milan ? Simulacro.milan() : null);
             WatchUi.pushView(sim, new SimDelegate(sim), WatchUi.SLIDE_LEFT);
