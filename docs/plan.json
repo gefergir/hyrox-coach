@@ -1,71 +1,236 @@
 {
-  "semana": 52,
-  "desde": "2026-12-21",
-  "hasta": "2026-12-25",
+  "semana": 51,
+  "desde": "2026-12-14",
+  "hasta": "2026-12-18",
+  "origen": "Imagen del plan semanal",
+  "criterio_cargas": "Cuando el plan indica hombre/mujer (40/32 cal), se usa el valor de hombre",
   "sesiones": [
     {
-      "dia": "miercoles",
-      "fecha": "2026-12-23",
-      "nombre": "Tren superior: Ski y Remo",
+      "dia": "lunes",
+      "fecha": "2026-12-14",
+      "nombre": "AMRAP 17' x2 parejas",
+      "parejas": true,
       "bloques": [
         {
-          "nombre": "Calentamiento",
+          "nombre": "AMRAP 17' (1)",
           "timer": {
-            "tipo": "cuenta_atras",
-            "duracion_s": 360,
-            "contar_rondas": false
+            "tipo": "amrap",
+            "duracion_s": 1020
           },
           "descanso_s": 60,
           "ejercicios": [
-            "500 m Row suave",
-            "10 Band Pull-Aparts",
-            "10 Push-ups",
-            "250 m SkiErg suave"
+            "40 Cal Echo Bike",
+            "40 m DB Farmer Carry pesado",
+            "30 Box Lateral Step Overs",
+            "350 m Run juntos"
           ]
         },
         {
-          "nombre": "AMRAP 12' Ski + empuje",
+          "nombre": "AMRAP 17' (2)",
           "timer": {
             "tipo": "amrap",
-            "duracion_s": 720
+            "duracion_s": 1020
           },
-          "descanso_s": 120,
+          "descanso_s": 0,
           "ejercicios": [
-            "12 Cal SkiErg",
-            "10 DB Shoulder Press",
-            "12 Push-ups"
+            "40 Cal Ski",
+            "30 Plate Ground to Overhead",
+            "20 m Bear Crawl sincronizado",
+            "350 m Run juntos"
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "martes",
+      "fecha": "2026-12-15",
+      "nombre": "Every 4' sled y row",
+      "parejas": true,
+      "bloques": [
+        {
+          "nombre": "Bloque A Every 4' x 4",
+          "timer": {
+            "tipo": "intervalo",
+            "cada_s": 240,
+            "rondas": 4
+          },
+          "descanso_s": 60,
+          "ejercicios": [
+            "30 m Sled Push",
+            "30 m Sled Pull",
+            "350 m Run juntos rápido"
           ]
         },
         {
-          "nombre": "AMRAP 12' Remo + tiron",
+          "nombre": "Bloque B Every 4' x 4",
+          "timer": {
+            "tipo": "intervalo",
+            "cada_s": 240,
+            "rondas": 4
+          },
+          "descanso_s": 0,
+          "ejercicios": [
+            "30 Cal Row",
+            "350 m Run juntos rápido"
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "miercoles",
+      "fecha": "2026-12-16",
+      "nombre": "4 zonas fuerza y run",
+      "bloques": [
+        {
+          "nombre": "Zona 1",
           "timer": {
             "tipo": "amrap",
-            "duracion_s": 720
+            "duracion_s": 420
           },
-          "descanso_s": 120,
+          "descanso_s": 60,
           "ejercicios": [
-            "15 Cal Row",
-            "10 DB Bent-Over Row",
-            "8 Pull-ups (o Ring Rows)"
+            "8 Barbell Bench Press",
+            "8 Barbell Pendlay Row",
+            "100 Run"
           ]
         },
         {
-          "nombre": "Finisher AMRAP 8'",
+          "nombre": "Zona 2",
           "timer": {
             "tipo": "amrap",
-            "duracion_s": 480
+            "duracion_s": 420
           },
-          "descanso_s": null,
+          "descanso_s": 60,
           "ejercicios": [
-            "200 m Run",
-            "15 Wall Balls",
-            "100 m Farmers Carry"
+            "10 Sandbag Front Loaded Good Mornings",
+            "12 Sandbag Turtle squat",
+            "100 Run"
+          ]
+        },
+        {
+          "nombre": "Zona 3",
+          "timer": {
+            "tipo": "amrap",
+            "duracion_s": 420
+          },
+          "descanso_s": 60,
+          "ejercicios": [
+            "8/8 DB Lateral Lunge",
+            "8/8 Half Kneeling DB Strict Press",
+            "100 Run"
+          ]
+        },
+        {
+          "nombre": "Zona 4",
+          "timer": {
+            "tipo": "amrap",
+            "duracion_s": 420
+          },
+          "descanso_s": 0,
+          "ejercicios": [
+            "8/8 KB Turkish Get Up hasta posición sentada",
+            "10/10 KB Single Leg RDL",
+            "100 Run"
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "jueves",
+      "fecha": "2026-12-17",
+      "nombre": "AMRAP 36' parejas",
+      "parejas": true,
+      "bloques": [
+        {
+          "nombre": "AMRAP 36'",
+          "timer": {
+            "tipo": "amrap",
+            "duracion_s": 2160
+          },
+          "descanso_s": 0,
+          "ejercicios": [
+            "400 m Row o Ski",
+            "20 Hand Release Push Ups",
+            "350 m Run juntos",
+            "40 KB Russian Swings",
+            "400 m Ski o Row",
+            "30 Box Step Overs",
+            "350 m Run juntos",
+            "40 Alternating V-Ups",
+            "Un atleta trabaja y el otro descansa. Reparto libre excepto carrera"
+          ]
+        }
+      ]
+    },
+    {
+      "dia": "viernes",
+      "fecha": "2026-12-18",
+      "nombre": "4 zonas parejas",
+      "parejas": true,
+      "bloques": [
+        {
+          "nombre": "Zona 1",
+          "timer": {
+            "tipo": "amrap",
+            "duracion_s": 420
+          },
+          "descanso_s": 60,
+          "ejercicios": [
+            "10 Cal Echo Bike",
+            "8 Burpees to Target",
+            "Cambio tras completar la ronda"
+          ]
+        },
+        {
+          "nombre": "Zona 2",
+          "timer": {
+            "tipo": "amrap",
+            "duracion_s": 420
+          },
+          "descanso_s": 60,
+          "roles": {
+            "A": [
+              "12 DB Front Squats"
+            ],
+            "B": [
+              "Wall Sit"
+            ]
+          }
+        },
+        {
+          "nombre": "Zona 3",
+          "timer": {
+            "tipo": "amrap",
+            "duracion_s": 420
+          },
+          "descanso_s": 60,
+          "ejercicios": [
+            "40 m Backward Sled Drag Sprint",
+            "30 m Sandbag Lunge",
+            "Repartir trabajo"
+          ]
+        },
+        {
+          "nombre": "Zona 4",
+          "timer": {
+            "tipo": "amrap",
+            "duracion_s": 420
+          },
+          "descanso_s": 0,
+          "ejercicios": [
+            "200 m Run juntos",
+            "12 Synchro DB Push Press",
+            "12 Synchro Sit Ups"
           ]
         }
       ]
     }
   ],
   "dudas": [
-    "Miercoles: WOD creado a peticion del usuario, centrado en tren superior con SkiErg y remo; solo 200 m de carrera por ronda en el finisher por el frio."
+    "Miercoles y viernes: AMRAP 7' por zona con 1' de descanso (no indicado en la imagen), decidido por el usuario.",
+    "Lunes y martes: 1' de descanso entre bloques (no indicado), decidido por el usuario.",
+    "Martes: 'Trineo/Calorias a repartir. Descanso hasta nueva salida' no va como paso para que LAP no lo cuente como ejercicio.",
+    "Viernes: la imagen no dice 'por parejas'; se deduce de A/B, juntos y Synchro.",
+    "Valores hombre/mujer: se usa el primero."
   ]
 }
