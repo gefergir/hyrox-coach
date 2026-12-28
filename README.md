@@ -41,13 +41,13 @@ Cada entreno se guarda en Garmin Connect con una vuelta por ejercicio (un AMRAP 
 
 # Mi Temporada
 
-Segunda app, independiente, en `watch-temporada/`. Tiene cinco apartados:
+Segunda app, independiente, en `watch-temporada/`. Tiene estos apartados:
 
+- **Duelo**: competición contra otra persona (ver abajo). Solo aparece si se compila con sus parámetros.
 - **Mascota**: un osito que gana músculo con tus entrenos (gym: brazos y torso; carrera: piernas; Hyrox: todo). Lee el historial del reloj al abrir la app. Cuenta 1 punto por minuto y 5 por km corrido; las actividades de menos de 10 minutos no cuentan. Se pone triste tras 5 días sin entrenar.
 - **Semana**: tu agenda (`docs/agenda.json`) con «Hoy» y lo ya hecho.
 - **Retos**: tus carreras y Hyrox (`docs/retos.json`), con los días que faltan y un semáforo estimado.
-- **Sugerencias**: HYROX, Hybrid Day y carreras cerca de Valencia (`docs/sugerencias.json`).
-- **Info**: cómo gana puntos la mascota.
+- **Resumen** y **Logros**: tu semana, tu mes y los hitos conseguidos.
 
 Compila con:
 
@@ -58,3 +58,25 @@ Compila con:
 y copia `watch-temporada\bin\MiTemporada.prg` en `GARMIN\APPS`.
 
 Para cambiar la agenda, dicta tu semana a Claude en este repositorio: solo se modifica `docs/agenda.json`.
+
+## Duelo
+
+Dos relojes compiten por subir una montaña. Cada uno envía sus pasos, pisos, distancia y resumen de entrenos (tipo, hora, duración y km) a un servidor propio, que calcula el resultado. No se envían ni el GPS ni el pulso.
+
+- Las reglas están en `duelo-servidor/lib/reglas.js`; se prueban con `npm test` dentro de `duelo-servidor`. El reloj solo dibuja.
+- En carrera gana quien más mejora sobre su media de las 4 semanas anteriores, no quien corre más o más rápido.
+- El Hyrox debe grabarse como HIIT y el gym como Fuerza. No cuentan las actividades de menos de 10 minutos.
+- El reloj solo guarda 7 días de pasos: hay que abrir la app al menos una vez por semana.
+- Un día se cierra cuando los dos relojes han sincronizado después, o tras una semana.
+
+Compila una versión para cada reloj, con el mismo código secreto (`-Partida`) y distinto `-Jugador`:
+
+```powershell
+.\build-temporada.ps1 -BaseUrl "https://TU_USUARIO.github.io/hyrox-coach/" -DueloUrl "https://TU_PROYECTO.vercel.app/api/duelo" -Partida "codigo-secreto" -Jugador 0 -Rival "Nombre"
+```
+
+```powershell
+.\build-temporada.ps1 -BaseUrl "https://TU_USUARIO.github.io/hyrox-coach/" -DueloUrl "https://TU_PROYECTO.vercel.app/api/duelo" -Partida "codigo-secreto" -Jugador 1 -Rival "Nombre" -Device fr265s -Inicio "2027-01-06"
+```
+
+La segunda crea `MiTemporada-j2.prg`, con la agenda y los retos de `docs/j2/`. `-Inicio` es el día en que nace su mascota. No subas el código secreto a este repositorio.
