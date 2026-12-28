@@ -25,18 +25,19 @@ class TemporadaApp extends Application.AppBase {
         Datos.saveGlance(lvl);
         sync = new Sync();
         sync.start();
+        if (Duelo.activo()) {
+            Duelo.sincronizar();
+        }
 
         var menu = new WatchUi.Menu2({:title => "Mi Temporada"});
-        var cur = Curiosidad.today();
-        menu.addItem(new WatchUi.MenuItem("Curiosidad del día", cur != null ? cur["titulo"] : null, :curiosidad, {}));
+        if (Duelo.activo()) {
+            menu.addItem(new WatchUi.MenuItem("Duelo", Duelo.resumen(), :duelo, {}));
+        }
         menu.addItem(new WatchUi.MenuItem("Mascota", null, :mascota, {}));
         menu.addItem(new WatchUi.MenuItem("Semana", null, :semana, {}));
         menu.addItem(new WatchUi.MenuItem("Resumen", "Semana y mes", :resumen, {}));
-        menu.addItem(new WatchUi.MenuItem("Estadísticas", "Carga, eficiencia, hábitos", :estadisticas, {}));
         menu.addItem(new WatchUi.MenuItem("Retos", null, :retos, {}));
         menu.addItem(new WatchUi.MenuItem("Logros", null, :logros, {}));
-        menu.addItem(new WatchUi.MenuItem("Sugerencias", null, :sugerencias, {}));
-        menu.addItem(new WatchUi.MenuItem("Info", "Cómo gana puntos", :info, {}));
         return [menu, new MainMenuDelegate()];
     }
 }
@@ -48,21 +49,9 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item) {
         var id = item.getId();
-        if (id == :estadisticas) {
-            var ev = new EstadisticasView();
-            WatchUi.pushView(ev, new PagerDelegate(ev), WatchUi.SLIDE_LEFT);
-            return;
-        }
-        if (id == :curiosidad) {
-            WatchUi.pushView(new CuriosidadView(), new WatchUi.BehaviorDelegate(), WatchUi.SLIDE_LEFT);
-            return;
-        }
-        if (id == :info) {
-            WatchUi.pushView(Info.buildMenu(), new SoloLecturaDelegate(), WatchUi.SLIDE_LEFT);
-            return;
-        }
-        if (id == :sugerencias) {
-            WatchUi.pushView(Sugerencias.buildMenu(), new SugerenciasDelegate(), WatchUi.SLIDE_LEFT);
+        if (id == :duelo) {
+            var dv = new DueloView();
+            WatchUi.pushView(dv, new DueloDelegate(dv), WatchUi.SLIDE_LEFT);
             return;
         }
         if (id == :mascota) {

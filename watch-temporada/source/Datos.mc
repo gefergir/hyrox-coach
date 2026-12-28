@@ -115,7 +115,7 @@ class Sync {
         if (Config.BASE_URL.length() == 0) {
             return;
         }
-        request("agenda.json", method(:onAgenda));
+        request(Config.JUGADOR == 1 ? "j2/agenda.json" : "agenda.json", method(:onAgenda));
     }
 
     function request(file, callback) {
@@ -134,7 +134,7 @@ class Sync {
         if (code == 200 && Datos.agendaValida(data)) {
             store("agenda", data);
         }
-        request("retos.json", method(:onRetos));
+        request(Config.JUGADOR == 1 ? "j2/retos.json" : "retos.json", method(:onRetos));
     }
 
     function onRetos(code, data) {

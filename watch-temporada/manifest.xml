@@ -12,6 +12,7 @@
         <iq:products>
             <iq:product id="fr165m"/>
             <iq:product id="fr165"/>
+            <iq:product id="fr265s"/>
         </iq:products>
 
         <iq:permissions>

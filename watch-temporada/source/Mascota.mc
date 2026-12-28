@@ -14,7 +14,7 @@ module Mascota {
     const PTS_PER_KM = 5;
     // La mascota nace este día en nivel 0: solo cuentan los entrenos desde aquí.
     // Si se cambia, los puntos guardados se reinician.
-    const INICIO = "2026-11-04";
+    const INICIO = Config.INICIO;
 
     function points() {
         var pts = Application.Storage.getValue("pts");
