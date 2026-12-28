@@ -76,7 +76,7 @@ Compila una versión para cada reloj, con el mismo código secreto (`-Partida`) 
 ```
 
 ```powershell
-.\build-temporada.ps1 -BaseUrl "https://TU_USUARIO.github.io/hyrox-coach/" -DueloUrl "https://TU_PROYECTO.vercel.app/api/duelo" -Partida "codigo-secreto" -Jugador 1 -Rival "Nombre" -Device fr265s -Inicio "2027-01-06"
+.\build-temporada.ps1 -BaseUrl "https://TU_USUARIO.github.io/hyrox-coach/" -DueloUrl "https://TU_PROYECTO.vercel.app/api/duelo" -Partida "codigo-secreto" -Jugador 1 -Rival "Nombre" -Device fr265s -Inicio "2027-01-07"
 ```
 
 La segunda crea `MiTemporada-j2.prg`, con la agenda y los retos de `docs/j2/`. `-Inicio` es el día en que nace su mascota. No subas el código secreto a este repositorio.

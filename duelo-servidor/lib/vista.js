@@ -61,7 +61,7 @@ export function vista(yo, el, hoy) {
     yo: { p: yo.pers, a: p.alt[0], m: p.medallas[0], c: p.corona === 0 }, el: { p: el.pers, a: p.alt[1], m: p.medallas[1], c: p.corona === 1 },
     pico: [pico, techo, suelo],
     marc: [["Hoy", cuenta(dia), filas(dia)], ["Semana", cuenta(sem), filas(sem)], ["Mes", cuenta(mes), filas(mes)]],
-    reto: { t: rd.t, d: rd.d, u: rd.u, v: rd.bruto.map((v) => conUnidad(v, rd.u)), pc: barras(rd.bruto), g: rd.g, falta: rd.entreno && rd.v[0] === null },
+    reto: { t: rd.t, d: rd.d, u: rd.u, v: rd.bruto.map((v) => conUnidad(v, rd.u)), pc: barras(rd.u === "%" ? rd.bruto.map((v) => 1 + v) : rd.bruto), g: rd.g, falta: rd.entreno && rd.v[0] === null },
     sem: { t: rs.t, d: rs.d, v: rs.v.map((v) => conUnidad(v, rs.u)), g: rs.g, dias: lun + 6 - hoy, ritmo: rs.u === "s" ? (yo.ritmos?.[lun] ? rit(yo.ritmos[lun][0]) : "") : null },
     run: { r: mejor.map(rit), rp: crit.v.map(pct), rg: crit.g, k: kms.map((l) => dec(l.reduce((s, a) => s + a[3], 0) / 1000)), kp: ckm.v.map(pct), kg: ckm.g },
     fondo: { k: largaKm, p: larga.map(pct), pc: larga.map((v) => (v === null ? 0 : Math.max(0, Math.round((v / 0.2) * 100)))), g: R.gana(...larga) },

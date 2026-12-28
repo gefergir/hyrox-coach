@@ -110,12 +110,12 @@ export function categorias(js, a, b) {
 }
 
 const RETOS_DIA = [
-  { t: "Entreno y pasos", d: "45 min de lo que toque y más pasos", u: "pasos", entreno: true, f: (j, dn) => dato(j, dn, 0) },
+  { t: "Entreno y pasos", d: "45 min y más pasos", u: "pasos", entreno: true, f: (j, dn) => dato(j, dn, 0) },
   { t: "Caza de pasos", d: "Más pasos hoy", u: "pasos", f: (j, dn) => dato(j, dn, 0) },
   { t: "Escaleras", d: "Más pisos subidos", u: "pisos", f: (j, dn) => dato(j, dn, 1) },
-  { t: "Supera tu media", d: "Más pasos sobre tu día normal", u: "%", i: 0 },
-  { t: "Entreno y pisos", d: "45 min de lo que toque y más pisos", u: "pisos", entreno: true, f: (j, dn) => dato(j, dn, 1) },
-  { t: "Km del día", d: "Andando y corriendo, sobre tu media", u: "%", i: 2 },
+  { t: "Supera tu media", d: "Más pasos que tu media", u: "%", i: 0 },
+  { t: "Entreno y pisos", d: "45 min y más pisos", u: "pisos", entreno: true, f: (j, dn) => dato(j, dn, 1) },
+  { t: "Km del día", d: "Más km que tu media", u: "%", i: 2 },
   { t: "Domingo activo", d: "Más pasos que tus domingos", u: "%", i: 0, domingo: true },
 ];
 export function retoDia(js, dn) {
@@ -136,7 +136,7 @@ export function retoDia(js, dn) {
 
 export function retoSemana(js, lun, inicio) {
   const n = ((((lun - lunes(inicio)) / 7) % 4) + 4) % 4, fin = lun + 6;
-  if (n === 0) { const v = js.map((j) => redondo(mejoraLarga(j, lun, fin))); return { t: "Duelo de fondo", d: "Alarga tu tirada habitual", u: "%", v, g: gana(v[0], v[1]) }; }
+  if (n === 0) { const v = js.map((j) => redondo(mejoraLarga(j, lun, fin))); return { t: "Duelo de fondo", d: "Alarga tu tirada", u: "%", v, g: gana(v[0], v[1]) }; }
   if (n === 1) {
     const v = js.map((j) => {
       const r = j.ritmos?.[lun];
@@ -145,9 +145,9 @@ export function retoSemana(js, lun, inicio) {
     });
     return { t: "Clava el ritmo", d: "Di un ritmo y acércate", u: "s", v, g: gana(v[0] === null ? null : -v[0], v[1] === null ? null : -v[1]) };
   }
-  if (n === 2) { const v = js.map((j) => redondo(mejoraRitmoLargo(j, lun, fin))); return { t: "Fondo a ritmo", d: "Mejora el ritmo de tu tirada larga", u: "%", v, g: gana(v[0], v[1]) }; }
+  if (n === 2) { const v = js.map((j) => redondo(mejoraRitmoLargo(j, lun, fin))); return { t: "Fondo a ritmo", d: "Tirada larga más rápida", u: "%", v, g: gana(v[0], v[1]) }; }
   const v = js.map((j) => ([GYM, RUN, HYROX].every((c) => actsEntre(j, lun, fin, c).length) ? redondo(mejoraKm(j, lun, fin)) : null));
-  return { t: "Completo", d: "Gym, run y Hyrox en la semana", u: "%", v, g: gana(v[0], v[1]) };
+  return { t: "Completo", d: "Gym, run y Hyrox", u: "%", v, g: gana(v[0], v[1]) };
 }
 
 export function reyFondo(js, mes) {

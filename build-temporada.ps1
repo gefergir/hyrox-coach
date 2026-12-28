@@ -3,7 +3,7 @@
 #
 # Con el Duelo, el mismo código -Partida en los dos relojes y un -Jugador distinto en cada uno:
 #   ... -DueloUrl "https://TU_PROYECTO.vercel.app/api/duelo" -Partida "codigo-secreto" -Jugador 0 -Rival "Nombre"
-#   ... lo mismo con -Jugador 1 -Rival "Nombre" -Device fr265s -Inicio "2027-01-06"
+#   ... lo mismo con -Jugador 1 -Rival "Nombre" -Device fr265s -Inicio "2027-01-07"
 # El jugador 1 usa su propia agenda y sus retos (docs\j2) y no lleva las estadísticas del jugador 0.
 param(
     [string]$BaseUrl = "",

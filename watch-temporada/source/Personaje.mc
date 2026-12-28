@@ -45,7 +45,7 @@ module Personaje {
     }
 
     // (x, y) son los pies; u es la unidad de tamaño (mide unas 13 u de alto).
-    // t: segundos de animación. modo: 0 contento, 1 triste, 2 fantasma. corona: true/false.
+    // t: segundos de animación. modo: 0 contento, 1 triste, 2 fantasma, 3 levantando pesas. corona: true/false.
     function draw(dc, x, y, u, pers, color, t, modo, corona) {
         var id = pers[0];
         var piel = ASPECTOS[pers[1]][0];
@@ -74,17 +74,33 @@ module Personaje {
             s.add([x - 3.1 * u, h + 0.5 * u, u, 2 * u, c[0]]);
             s.add([x + 3.1 * u, h + 0.5 * u, u, 2 * u, c[0]]);
         }
-        var armY = up ? b - 1.9 * u : b + 0.4 * u;
-        var handY = up ? b - 3.7 * u : b + 2.1 * u;
+        // Brazos: abiertos hacia arriba, caídos (triste) o estirados sobre la cabeza (pesas).
+        var armX = 3.2 * u;
+        var armY = b - 1.2 * u;
+        var armL = 1.4 * u;
+        var handX = 4.0 * u;
+        var handY = b - 2.7 * u;
+        if (modo == 1) {
+            armY = b + 0.4 * u;
+            armL = 1.7 * u;
+            handX = 3.3 * u;
+            handY = b + 2.1 * u;
+        } else if (modo == 3) {
+            armX = 3.8 * u;
+            armY = b - 4.3 * u;
+            armL = 3.9 * u;
+            handX = 3.9 * u;
+            handY = b - 8.2 * u;
+        }
         s.addAll([
             [x - 1.1 * u, y - 1.4 * u, 0.85 * u, 1.6 * u, c[2]],
             [x + 1.1 * u, y - 1.4 * u, 0.85 * u, 1.6 * u, c[2]],
             [x - 1.35 * u, y - 0.3 * u, 1.15 * u, 0.6 * u, c[4]],
             [x + 1.35 * u, y - 0.3 * u, 1.15 * u, 0.6 * u, c[4]],
-            [x - 3.1 * u, armY + w, 0.75 * u, 1.7 * u, c[1]],
-            [x + 3.1 * u, armY - w, 0.75 * u, 1.7 * u, c[1]],
-            [x - 3.3 * u, handY + w, 0.8 * u, 0.8 * u, c[3]],
-            [x + 3.3 * u, handY - w, 0.8 * u, 0.8 * u, c[3]],
+            [x - armX, armY + w, 0.85 * u, armL, c[1]],
+            [x + armX, armY - w, 0.85 * u, armL, c[1]],
+            [x - handX, handY + w, 0.8 * u, 0.8 * u, c[3]],
+            [x + handX, handY - w, 0.8 * u, 0.8 * u, c[3]],
             [x, b + 0.2 * u, 2.4 * u, 2.7 * u, c[1]],
             [x, h, (id == 2 ? 3.8 : 3.5) * u, (id == 2 ? 3.7 : 3.3) * u, c[0]]
         ]);

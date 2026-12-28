@@ -32,6 +32,7 @@ class DueloView extends WatchUi.View {
     var timer;
     var w;
     var h;
+    var fuentes;             // letras ya creadas, por tamaño
 
     function initialize() {
         View.initialize();
@@ -43,6 +44,7 @@ class DueloView extends WatchUi.View {
         timer = null;
         e = null;
         pags = [];
+        fuentes = {};
     }
 
     function onShow() {
@@ -219,29 +221,55 @@ class DueloView extends WatchUi.View {
         dc.setColor(c, Graphics.COLOR_TRANSPARENT);
     }
 
-    // Escribe con la fuente más grande de la lista que quepa en maxW.
-    function txt(dc, x, y, s, fuentes, c, maxW) {
-        var f = fuentes[fuentes.size() - 1];
-        for (var i = 0; i < fuentes.size(); i++) {
-            if (dc.getTextWidthInPixels(s, fuentes[i]) <= maxW * w) {
-                f = fuentes[i];
-                break;
+    // Letra condensada del tamaño pedido (en píxeles), o la más pequeña del sistema.
+    function fuente(px) {
+        var f = fuentes[px];
+        if (f == null) {
+            if (Graphics has :getVectorFont) {
+                f = Graphics.getVectorFont({:face => ["RobotoCondensedRegular", "RobotoRegular"], :size => px});
             }
+            if (f == null) {
+                f = Graphics.FONT_XTINY;
+            }
+            fuentes[px] = f;
+        }
+        return f;
+    }
+
+    // Texto centrado. tam es la altura como fracción de pantalla; se reduce si no cabe en maxW.
+    function txt(dc, x, y, s, tam, c, maxW) {
+        var px = (tam * w).toNumber();
+        var f = fuente(px);
+        var tw = dc.getTextWidthInPixels(s, f);
+        if (tw > maxW * w) {
+            f = fuente((px * maxW * w / tw).toNumber());
         }
         color(dc, c);
         dc.drawText(x * w, y * h, f, s, CENTRO);
     }
 
     function mini(dc, x, y, s, c, maxW) {
-        txt(dc, x, y, s, [Graphics.FONT_XTINY], c, maxW);
+        txt(dc, x, y, s, 0.062, c, maxW);
     }
 
     function normal(dc, x, y, s, c, maxW) {
-        txt(dc, x, y, s, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], c, maxW);
+        txt(dc, x, y, s, 0.078, c, maxW);
     }
 
     function grande(dc, x, y, s, c, maxW) {
-        txt(dc, x, y, s, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], c, maxW);
+        txt(dc, x, y, s, 0.105, c, maxW);
+    }
+
+    // Flecha de mejora (verde agua) o de bajada (gris), al lado de un número.
+    function flecha(dc, x, y, s) {
+        if (s.equals("—")) {
+            return;
+        }
+        if (s.find("-") == 0) {
+            poli(dc, 0x5F7F8C, [[x - 0.018, y - 0.013], [x + 0.018, y - 0.013], [x, y + 0.016]]);
+        } else {
+            poli(dc, BLANCO, [[x - 0.018, y + 0.013], [x + 0.018, y + 0.013], [x, y - 0.016]]);
+        }
     }
 
     function poli(dc, c, pts) {
@@ -335,7 +363,7 @@ class DueloView extends WatchUi.View {
         else if (p == :propio) { drawPropio(dc, t); }
         else if (p == :gym) { drawGym(dc, t); }
         else if (p == :marcador) { drawMarcador(dc, t); }
-        else if (p == :medallas) { drawMedallas(dc); }
+        else if (p == :medallas) { drawMedallas(dc, t); }
         else if (p == :cordada) { drawCordada(dc, t); }
         else { drawCeremonia(dc, t); }
         puntos(dc);
@@ -359,12 +387,10 @@ class DueloView extends WatchUi.View {
         dc.fillEllipse(w / 2, (h * 0.745).toNumber(), (w * 0.36).toNumber(), (h * 0.06).toNumber());
         color(dc, HIELO);
         dc.fillEllipse(w / 2, (h * 0.735).toNumber(), (w * 0.27).toNumber(), (h * 0.042).toNumber());
-        normal(dc, 0.5, 0.11, paso == 1 ? "Pelo y piel" : "Tu personaje", BLANCO, 0.6);
         Personaje.draw(dc, w * 0.5, h * 0.735, w * 0.032, pers, YO, t, 0, false);
         poli(dc, BLANCO, [[0.5, 0.025], [0.53, 0.05], [0.47, 0.05]]);
         poli(dc, BLANCO, [[0.5, 0.975], [0.53, 0.95], [0.47, 0.95]]);
-        grande(dc, 0.5, 0.835, Personaje.NOMBRES[pers[0]], BLANCO, 0.66);
-        mini(dc, 0.5, 0.91, paso == 0 && Personaje.esPersona(pers[0]) ? "START: seguir" : "START: elegir", YO, 0.5);
+        normal(dc, 0.5, 0.85, paso == 1 ? "Pelo y piel" : Personaje.NOMBRES[pers[0]], BLANCO, 0.6);
     }
 
     function drawEspera(dc, t) {
@@ -389,8 +415,8 @@ class DueloView extends WatchUi.View {
             l1 = "Falta " + Config.RIVAL;
             l2 = "Empieza cuando elija";
         }
-        grande(dc, 0.5, 0.70, l1, BLANCO, 0.8);
-        mini(dc, 0.5, 0.79, l2, SUAVE, 0.76);
+        normal(dc, 0.5, 0.71, l1, BLANCO, 0.8);
+        mini(dc, 0.5, 0.79, l2, SUAVE, 0.7);
     }
 
     // Punto del camino a la fracción f (0 abajo, 1 en la cima).
@@ -428,7 +454,7 @@ class DueloView extends WatchUi.View {
         }
         caja(dc, BLANCO, 0.497, 0.14, 0.005, 0.08, 0);
         poli(dc, YO, [[0.505, 0.14], [0.57 + Math.sin(t * 4) * 0.008, 0.16], [0.505, 0.183]]);
-        mini(dc, 0.5, 0.09, e["pico"][0] + " " + e["pico"][1] + " m", BLANCO, 0.56);
+        mini(dc, 0.5, 0.09, e["pico"][0], BLANCO, 0.5);
 
         var ya = e["yo"]["a"];
         var ea = e["el"]["a"];
@@ -443,143 +469,111 @@ class DueloView extends WatchUi.View {
             heroe(dc, b[0] + dx, b[1], 0.0135, 1, t + 1, 0);
             heroe(dc, a[0] - dx, a[1], 0.0135, 0, t, 0);
         }
-        caja(dc, NEGRO, 0.06, 0.49, 0.20, 0.13, 0.035);
-        mini(dc, 0.16, 0.525, "Tú", YO, 0.2);
-        mini(dc, 0.16, 0.585, ya + " m", BLANCO, 0.2);
-        caja(dc, NEGRO, 0.74, 0.49, 0.20, 0.13, 0.035);
-        mini(dc, 0.84, 0.525, Config.RIVAL, EL, 0.2);
-        mini(dc, 0.84, 0.585, ea + " m", BLANCO, 0.2);
-        caja(dc, hayPremio() ? YO : NEGRO, 0.22, 0.86, 0.56, 0.085, 0.04);
-        var pie = Duelo.resumen();
+        mini(dc, 0.15, 0.56, ya.toString(), YO, 0.2);
+        mini(dc, 0.85, 0.56, ea.toString(), 0x8CC8FF, 0.2);
         if (hayPremio()) {
-            pie = "START: tu premio";
-        } else if (e["dias"] > 1) {
-            pie = Config.RIVAL + ": hace " + e["dias"] + " días";
+            accionPie(dc, 0.91, "Tu premio");
+        } else if (e["dias"] > 2) {
+            mini(dc, 0.5, 0.93, "Sin datos hace " + e["dias"] + " días", BLANCO, 0.44);
         }
-        mini(dc, 0.5, 0.902, pie, hayPremio() ? NEGRO : BLANCO, 0.54);
+    }
+
+    // Botón que se abre con START. Solo sale cuando hay algo que elegir.
+    function accionPie(dc, y, s) {
+        caja(dc, YO, 0.31, y - 0.045, 0.38, 0.09, 0.045);
+        mini(dc, 0.5, y, s, NEGRO, 0.34);
     }
 
     function drawReto(dc, t) {
         var r = e["reto"];
         cielo(dc, 0x0B6B74, NEGRO);
-        mini(dc, 0.5, 0.10, "Reto del día", 0xC9F5EA, 0.5);
-        grande(dc, 0.5, 0.185, r["t"], BLANCO, 0.74);
-        mini(dc, 0.5, 0.265, r["d"], SUAVE, 0.86);
-        heroe(dc, 0.25, 0.60, 0.022, 0, t, 0);
-        heroe(dc, 0.75, 0.60, 0.022, 1, t + 1, 0);
+        mini(dc, 0.5, 0.11, "Hoy", 0xC9F5EA, 0.3);
+        normal(dc, 0.5, 0.19, r["d"], BLANCO, 0.72);
+        heroe(dc, 0.28, 0.63, 0.024, 0, t, 0);
+        heroe(dc, 0.72, 0.63, 0.024, 1, t + 1, 0);
         for (var i = 0; i < 2; i++) {
-            var x = i == 0 ? 0.10 : 0.52;
-            var g = r["g"] == i;
-            caja(dc, 0x1C4656, x, 0.635, 0.38, 0.045, 0.02);
-            var bw = 0.38 * r["pc"][i] / 100.0;
-            if (bw > 0.045) {
-                caja(dc, i == 0 ? YO : EL, i == 0 ? x + 0.38 - bw : x, 0.635, bw, 0.045, 0.02);
+            var x = i == 0 ? 0.13 : 0.53;
+            var bw = 0.34 * r["pc"][i] / 100.0;
+            caja(dc, 0x1C4656, x, 0.675, 0.34, 0.03, 0.015);
+            if (bw > 0.03) {
+                caja(dc, i == 0 ? YO : EL, i == 0 ? x + 0.34 - bw : x, 0.675, bw, 0.03, 0.015);
             }
-            grande(dc, i == 0 ? 0.29 : 0.71, 0.74, r["v"][i] + (g ? " *" : ""), g ? (i == 0 ? YO : EL) : BLANCO, 0.36);
+            normal(dc, i == 0 ? 0.30 : 0.70, 0.765, r["v"][i], r["g"] == i ? (i == 0 ? YO : EL) : SUAVE, 0.32);
         }
-        var pie = "Premio: 30 m";
         if (hayPremio()) {
-            pie = "START: premio de ayer";
+            accionPie(dc, 0.88, "Tu premio");
         } else if (r["falta"] == true) {
-            pie = "Te falta el entreno";
-        } else if (!"%".equals(r["u"])) {
-            pie = r["u"] + " · premio 30 m";
+            mini(dc, 0.5, 0.88, "Te falta el entreno", SUAVE, 0.5);
         }
-        mini(dc, 0.5, 0.85, pie, hayPremio() ? YO : BLANCO, 0.62);
     }
 
     function drawSemanal(dc, t) {
         var r = e["sem"];
         cielo(dc, 0x0A62B8, NEGRO);
-        mini(dc, 0.5, 0.10, "Reto de la semana", 0xC9E4FF, 0.56);
-        grande(dc, 0.5, 0.185, r["t"], BLANCO, 0.74);
-        mini(dc, 0.5, 0.265, r["d"], SUAVE, 0.86);
-        heroe(dc, 0.28, 0.62, 0.023, 0, t, 0);
-        heroe(dc, 0.72, 0.62, 0.023, 1, t + 1, 0);
+        mini(dc, 0.5, 0.11, "Esta semana", 0xC9E4FF, 0.4);
+        normal(dc, 0.5, 0.19, r["d"], BLANCO, 0.72);
+        heroe(dc, 0.28, 0.65, 0.025, 0, t, 0);
+        heroe(dc, 0.72, 0.65, 0.025, 1, t + 1, 0);
         for (var i = 0; i < 2; i++) {
-            grande(dc, i == 0 ? 0.28 : 0.72, 0.70, r["v"][i], r["g"] == i ? (i == 0 ? YO : EL) : BLANCO, 0.38);
+            normal(dc, i == 0 ? 0.29 : 0.71, 0.745, r["v"][i], r["g"] == i ? (i == 0 ? YO : EL) : SUAVE, 0.36);
         }
-        var pie = r["dias"] == 0 ? "Último día" : "Quedan " + r["dias"] + " días";
-        var destaca = false;
-        if (r["ritmo"] != null) {
-            if (faltaRitmo()) {
-                pie = "START: di tu ritmo";
-                destaca = true;
-            } else if (r["ritmo"].length() > 0) {
-                pie = "Tu objetivo: " + r["ritmo"];
-            } else {
-                pie = "Ritmo guardado";
-            }
+        if (faltaRitmo()) {
+            accionPie(dc, 0.88, "Di tu ritmo");
+        } else if (r["ritmo"] != null && r["ritmo"].length() > 0) {
+            mini(dc, 0.5, 0.87, "Objetivo " + r["ritmo"], SUAVE, 0.5);
         }
-        normal(dc, 0.5, 0.80, pie, destaca ? YO : BLANCO, 0.68);
-        mini(dc, 0.5, 0.88, "Premio: 60 m", SUAVE, 0.5);
     }
 
-    // Etiqueta redondeada para quien va ganando.
+    // Número con pastilla de color para quien va ganando.
     function pastilla(dc, x, y, s, gana, c) {
         if (gana) {
-            var tw = dc.getTextWidthInPixels(s, Graphics.FONT_XTINY).toFloat() / w + 0.05;
-            caja(dc, c, x - tw / 2, y - 0.036, tw, 0.072, 0.036);
+            caja(dc, c, x - 0.12, y - 0.05, 0.24, 0.10, 0.05);
         }
-        mini(dc, x, y, s, gana ? NEGRO : BLANCO, 0.4);
+        normal(dc, x, y, s, gana ? NEGRO : BLANCO, 0.2);
     }
 
     function drawRun(dc, t) {
         var r = e["run"];
         cielo(dc, NEGRO, 0x0A5560);
         estrellas(dc);
-        aurora(dc, 0.13, t);
-        caja(dc, 0x0C4D5C, 0, 0.40, 1, 0.6, 0);
-        caja(dc, HIELO, 0, 0.40, 1, 0.115, 0);
+        aurora(dc, 0.10, t);
+        caja(dc, 0x072D45, 0, 0.50, 1, 0.5, 0);
+        caja(dc, HIELO, 0, 0.50, 1, 0.12, 0);
         for (var i = 0; i < 7; i++) {
             var x = i * 0.18 - (t * 0.25 - (t * 0.25 / 0.18).toNumber() * 0.18);
-            caja(dc, 0x8CCBE0, x, 0.45, 0.09, 0.012, 0);
+            caja(dc, 0x8CCBE0, x, 0.555, 0.09, 0.012, 0);
         }
-        grande(dc, 0.5, 0.10, "Run", BLANCO, 0.4);
         var j = Math.sin(t * 7).abs() * 0.013;
-        heroe(dc, 0.34, 0.485 - j, 0.0185, 0, t * 2, 0);
-        heroe(dc, 0.66, 0.472 + j, 0.0185, 1, t * 2 + 1, 0);
-        mini(dc, 0.5, 0.57, "Ritmo", 0xC9F5EA, 0.2);
-        mini(dc, 0.5, 0.755, "Km", 0xC9F5EA, 0.2);
+        heroe(dc, 0.33, 0.59 - j, 0.025, 0, t * 2, 0);
+        heroe(dc, 0.67, 0.575 + j, 0.025, 1, t * 2 + 1, 0);
+        mini(dc, 0.5, 0.70, "Ritmo", SUAVE, 0.16);
+        mini(dc, 0.5, 0.82, "Km", SUAVE, 0.16);
         for (var i = 0; i < 2; i++) {
-            var x = i == 0 ? 0.27 : 0.73;
-            var c = i == 0 ? YO : 0x8CC8FF;
-            grande(dc, x, 0.575, r["r"][i], c, 0.26);
-            pastilla(dc, x, 0.66, r["rp"][i], r["rg"] == i, i == 0 ? YO : EL);
-            grande(dc, x + (i == 0 ? 0.03 : -0.03), 0.755, r["k"][i], c, 0.26);
-            pastilla(dc, x + (i == 0 ? 0.05 : -0.05), 0.84, r["kp"][i], r["kg"] == i, i == 0 ? YO : EL);
+            var c = i == 0 ? YO : EL;
+            var lado = i == 0 ? -1 : 1;
+            pastilla(dc, 0.5 + lado * 0.21, 0.70, r["r"][i], r["rg"] == i, c);
+            flecha(dc, 0.5 + lado * 0.365, 0.70, r["rp"][i]);
+            pastilla(dc, 0.5 + lado * 0.21, 0.82, r["k"][i], r["kg"] == i, c);
+            flecha(dc, 0.5 + lado * 0.365, 0.82, r["kp"][i]);
         }
-        mini(dc, 0.5, 0.925, "Sobre tu media", SUAVE, 0.4);
     }
 
     function drawFondo(dc, t) {
         var r = e["fondo"];
         cielo(dc, NEGRO, 0x0A5560);
         estrellas(dc);
-        aurora(dc, 0.10, t);
-        normal(dc, 0.5, 0.11, "Tirada larga", BLANCO, 0.6);
-        mini(dc, 0.5, 0.19, "Esta semana", 0xC9F5EA, 0.6);
-        caja(dc, 0x072D45, 0, 0.29, 1, 0.47, 0);
-        for (var k = 0; k <= 4; k++) {
-            var gx = 0.17 + k * 0.17;
-            caja(dc, 0x2E4F63, gx, 0.29, 0.004, 0.47, 0);
-            mini(dc, gx, 0.80, (k * 5) + (k == 4 ? " %" : ""), SUAVE, 0.2);
-        }
+        aurora(dc, 0.17, t);
+        mini(dc, 0.5, 0.11, "Tirada larga", BLANCO, 0.5);
+        caja(dc, 0x072D45, 0, 0.36, 1, 0.64, 0);
         for (var i = 0; i < 2; i++) {
-            var y = i == 0 ? 0.50 : 0.72;
+            var y = i == 0 ? 0.57 : 0.82;
             var pc = r["pc"][i] / 100.0;
-            var x = 0.17 + pc * 0.68;
-            caja(dc, i == 0 ? YO : EL, 0.17, y, pc * 0.68 + 0.02, 0.026, 0.013);
-            var s = r["k"][i] + "  " + r["p"][i];
-            if (x > 0.52) {
-                mini(dc, 0.17 + (x - 0.06 - 0.17) / 2, y - 0.055, s, BLANCO, 0.5);
-            } else {
-                mini(dc, x + 0.28, y - 0.055, s, BLANCO, 0.5);
-            }
-            heroe(dc, x, y - Math.sin(t * 7 + i).abs() * 0.01, 0.0125, i, t * 2 + i, 0);
+            var x = 0.24 + pc * 0.44;
+            caja(dc, 0x1C4656, 0.20, y, 0.60, 0.022, 0.011);
+            caja(dc, i == 0 ? YO : EL, 0.20, y, x - 0.20, 0.022, 0.011);
+            heroe(dc, x, y - Math.sin(t * 7 + i).abs() * 0.01, 0.015, i, t * 2 + i, 0);
+            normal(dc, x > 0.5 ? x - 0.22 : x + 0.24, y - 0.07, r["p"][i], r["g"] == i ? BLANCO : SUAVE, 0.3);
         }
-        var pie = r["g"] == -1 ? "Vais empatados" : (r["g"] == 0 ? "Vas ganando" : "Gana " + Config.RIVAL);
-        normal(dc, 0.5, 0.885, pie, r["g"] == 0 ? YO : BLANCO, 0.56);
     }
 
     function drawPropio(dc, t) {
@@ -588,117 +582,93 @@ class DueloView extends WatchUi.View {
         estrellas(dc);
         aurora(dc, 0.12, t);
         poli(dc, 0x062330, [[0, 0.44], [1, 0.41], [1, 1], [0, 1]]);
-        grande(dc, 0.5, 0.11, "Contra ti", BLANCO, 0.56);
-        heroe(dc, 0.36, 0.55 - Math.sin(t * 7 + 1).abs() * 0.01, 0.021, 0, t * 2 + 1, 2);
-        heroe(dc, 0.64, 0.55 - Math.sin(t * 7).abs() * 0.012, 0.021, 0, t * 2, 0);
+        mini(dc, 0.5, 0.11, "Contra ti", BLANCO, 0.5);
+        heroe(dc, 0.34, 0.59 - Math.sin(t * 7 + 1).abs() * 0.01, 0.025, 0, t * 2 + 1, 2);
+        heroe(dc, 0.66, 0.59 - Math.sin(t * 7).abs() * 0.012, 0.025, 0, t * 2, 0);
         if (r["t"] != null) {
-            normal(dc, 0.5, 0.64, r["t"], BLANCO, 0.82);
-            caja(dc, 0x1C4656, 0.17, 0.70, 0.66, 0.055, 0.027);
-            var bw = 0.66 * r["pc"] / 100.0;
-            if (bw > 0.06) {
-                caja(dc, YO, 0.17, 0.70, bw, 0.055, 0.027);
+            normal(dc, 0.5, 0.68, r["t"], BLANCO, 0.76);
+            caja(dc, 0x1C4656, 0.20, 0.75, 0.60, 0.04, 0.02);
+            var bw = 0.60 * r["pc"] / 100.0;
+            if (bw > 0.04) {
+                caja(dc, YO, 0.20, 0.75, bw, 0.04, 0.02);
             }
-            normal(dc, 0.5, 0.81, r["ok"] == true ? "¡Conseguido!" : "Llevas " + r["h"], r["ok"] == true ? YO : BLANCO, 0.66);
-            mini(dc, 0.5, 0.89, ["Suave", "Normal", "Valiente"][r["n"]] + ": +" + r["m"] + " m", SUAVE, 0.5);
+            mini(dc, 0.5, 0.86, r["ok"] == true ? "¡Conseguido!" : r["h"], r["ok"] == true ? YO : SUAVE, 0.5);
         } else if (puedeElegirReto()) {
-            normal(dc, 0.5, 0.66, "Elige tu reto", BLANCO, 0.8);
-            mini(dc, 0.5, 0.74, "Hasta 70 m esta semana", SUAVE, 0.76);
-            normal(dc, 0.5, 0.83, "START: elegir", YO, 0.6);
+            accionPie(dc, 0.74, "Elige tu reto");
         } else {
-            var pend = Duelo.pendientes()["propio"] != null;
-            normal(dc, 0.5, 0.67, pend ? "Reto guardado" : "Sin reto esta semana", BLANCO, 0.82);
-            mini(dc, 0.5, 0.76, pend ? "Se envía con el móvil cerca" : "El lunes puedes elegir otro", SUAVE, 0.78);
+            mini(dc, 0.5, 0.74, Duelo.pendientes()["propio"] != null ? "Reto guardado" : "Vuelve el lunes", SUAVE, 0.6);
         }
     }
 
     function drawGym(dc, t) {
         var r = e["gym"];
         cielo(dc, 0x083A4C, NEGRO);
-        grande(dc, 0.5, 0.10, "Gym", BLANCO, 0.4);
+        mini(dc, 0.5, 0.11, "Gym", BLANCO, 0.3);
         for (var i = 0; i < 2; i++) {
             var x = i == 0 ? 0.29 : 0.71;
             var c = i == 0 ? YO : EL;
-            var y = 0.265 + Math.sin(t * 2) * (i == 0 ? -0.012 : 0.012);
-            caja(dc, 0xD5E7EF, x - 0.15, y, 0.30, 0.014, 0);
+            var sube = Math.sin(t * 2) * (i == 0 ? -0.008 : 0.008);
+            var y = 0.30 + sube;
+            heroe(dc, x, 0.63 + sube, 0.0245, i, 0, 3);
+            caja(dc, 0xD5E7EF, x - 0.17, y, 0.34, 0.014, 0);
             for (var s = -1; s <= 1; s += 2) {
-                caja(dc, c, x + s * 0.13 - 0.014, y - 0.05, 0.028, 0.115, 0.01);
-                caja(dc, BLANCO, x + s * 0.162 - 0.011, y - 0.03, 0.022, 0.075, 0.008);
+                caja(dc, c, x + s * 0.15 - 0.014, y - 0.055, 0.028, 0.125, 0.01);
+                caja(dc, BLANCO, x + s * 0.182 - 0.011, y - 0.035, 0.022, 0.085, 0.008);
             }
-            heroe(dc, x, 0.52, 0.0175, i, 0, 0);
-            grande(dc, x, 0.60, r["t"][i], r["g"] == i ? c : BLANCO, 0.36);
-            var ses = r["s"][i] == 1 ? "1 sesión" : r["s"][i] + " sesiones";
-            pastilla(dc, x, 0.695, ses, r["g"] == i, c);
-            mini(dc, x + (i == 0 ? 0.04 : -0.04), 0.84, r["r"][i] + " sem", i == 0 ? YO : 0x8CC8FF, 0.3);
+            pastilla(dc, x, 0.735, r["t"][i], r["g"] == i, c);
         }
-        mini(dc, 0.5, 0.775, "Racha", SUAVE, 0.3);
-        mini(dc, 0.5, 0.915, "Esta semana", SUAVE, 0.4);
+        if (r["r"][0] > 1 || r["r"][1] > 1) {
+            mini(dc, 0.5, 0.86, "Racha " + r["r"][0] + " - " + r["r"][1], SUAVE, 0.4);
+        }
     }
 
     function drawMarcador(dc, t) {
         cielo(dc, NEGRO, HONDO);
         var m = e["marc"][periodo];
+        mini(dc, 0.5, 0.10, m[0], BLANCO, 0.3);
         for (var i = 0; i < 3; i++) {
-            var x = 0.29 + i * 0.21;
-            if (i == periodo) {
-                caja(dc, BLANCO, x - 0.105, 0.085, 0.21, 0.075, 0.037);
-            }
-            mini(dc, x, 0.122, e["marc"][i][0], i == periodo ? NEGRO : SUAVE, 0.21);
+            color(dc, i == periodo ? BLANCO : 0x4C6A78);
+            dc.fillCircle(w * (0.46 + i * 0.04), h * 0.15, 3);
         }
-        heroe(dc, 0.18, 0.43, 0.0125, 0, t, 0);
-        heroe(dc, 0.82, 0.43, 0.0125, 1, t + 1, 0);
-        color(dc, BLANCO);
-        dc.drawText(w / 2, h * 0.29, Graphics.FONT_NUMBER_MILD, m[1][0] + " - " + m[1][1], CENTRO);
+        heroe(dc, 0.23, 0.42, 0.0165, 0, t, 0);
+        heroe(dc, 0.77, 0.42, 0.0165, 1, t + 1, 0);
+        txt(dc, 0.5, 0.31, m[1][0] + " - " + m[1][1], 0.19, BLANCO, 0.36);
         var filas = m[2];
         for (var i = 0; i < filas.size(); i++) {
             var f = filas[i];
-            var y = 0.50 + i * 0.088;
-            var medio = [0.33, 0.33, 0.32, 0.29, 0.235][i];
-            mini(dc, 0.5, y, f[0], BLANCO, 0.2);
-            for (var k = 0; k < 2; k++) {
-                var gana = f[3] == k || f[3] == -1;
-                var bw = medio * (0.5 + 0.5 * f[4 + k] / 100.0);
-                var bx = k == 0 ? 0.405 - bw : 0.595;
-                caja(dc, k == 0 ? (gana ? YO : 0x13614C) : (gana ? EL : 0x1C4A70), bx, y - 0.036, bw, 0.072, 0.036);
-                color(dc, gana ? NEGRO : BLANCO);
-                dc.drawText((k == 0 ? 0.385 : 0.615) * w, y * h, Graphics.FONT_XTINY, f[1 + k],
-                    (k == 0 ? Graphics.TEXT_JUSTIFY_RIGHT : Graphics.TEXT_JUSTIFY_LEFT) | Graphics.TEXT_JUSTIFY_VCENTER);
-            }
+            var y = 0.505 + i * 0.083;
+            mini(dc, 0.5, y, f[0], SUAVE, 0.16);
+            mini(dc, 0.30, y, f[1], f[3] == 0 ? YO : 0x7E9AA6, 0.24);
+            mini(dc, 0.70, y, f[2], f[3] == 1 ? EL : 0x7E9AA6, 0.24);
         }
-        mini(dc, 0.5, 0.945, "START: cambiar", SUAVE, 0.36);
     }
 
-    function drawMedallas(dc) {
+    function drawMedallas(dc, t) {
         cielo(dc, 0x07394B, NEGRO);
-        normal(dc, 0.5, 0.095, "Medallas", BLANCO, 0.5);
-        mini(dc, 0.25, 0.19, "Tú", YO, 0.3);
-        mini(dc, 0.75, 0.19, Config.RIVAL, EL, 0.3);
-        var tipos = [["Mes", 0xFFC83D, 0xFFE08A], ["Semana", 0xB9C7D2, 0xEEF5FA], ["Día", 0xC67D48, 0xEEAE7C]];
+        heroe(dc, 0.27, 0.36, 0.0165, 0, t, 0);
+        heroe(dc, 0.73, 0.36, 0.0165, 1, t + 1, 0);
+        var tonos = [[0xFFC83D, 0xFFE08A], [0xB9C7D2, 0xEEF5FA], [0xC67D48, 0xEEAE7C]];
         for (var i = 0; i < 3; i++) {
-            var y = 0.33 + i * 0.225;
-            poli(dc, YO, [[0.46, y - 0.09], [0.495, y - 0.09], [0.52, y], [0.485, y]]);
-            poli(dc, EL, [[0.54, y - 0.09], [0.505, y - 0.09], [0.48, y], [0.515, y]]);
+            var y = 0.47 + i * 0.17;
+            poli(dc, YO, [[0.46, y - 0.08], [0.495, y - 0.08], [0.52, y], [0.485, y]]);
+            poli(dc, EL, [[0.54, y - 0.08], [0.505, y - 0.08], [0.48, y], [0.515, y]]);
             color(dc, NEGRO);
-            dc.fillCircle(w / 2, y * h, (w * 0.06).toNumber());
-            color(dc, tipos[i][1]);
-            dc.fillCircle(w / 2, y * h, (w * 0.054).toNumber());
-            color(dc, tipos[i][2]);
-            dc.fillCircle(w / 2, y * h, (w * 0.038).toNumber());
-            mini(dc, 0.5, y + 0.092, tipos[i][0], SUAVE, 0.3);
-            color(dc, YO);
-            dc.drawText(w * 0.25, y * h, Graphics.FONT_NUMBER_MILD, e["yo"]["m"][i], CENTRO);
-            color(dc, EL);
-            dc.drawText(w * 0.75, y * h, Graphics.FONT_NUMBER_MILD, e["el"]["m"][i], CENTRO);
+            dc.fillCircle(w / 2, y * h, (w * 0.055).toNumber());
+            color(dc, tonos[i][0]);
+            dc.fillCircle(w / 2, y * h, (w * 0.05).toNumber());
+            color(dc, tonos[i][1]);
+            dc.fillCircle(w / 2, y * h, (w * 0.034).toNumber());
+            txt(dc, 0.28, y, e["yo"]["m"][i].toString(), 0.12, YO, 0.2);
+            txt(dc, 0.72, y, e["el"]["m"][i].toString(), 0.12, EL, 0.2);
         }
     }
 
     function drawCordada(dc, t) {
-        var r = e["cord"];
         cielo(dc, NEGRO, 0x17A08C);
         estrellas(dc);
         aurora(dc, 0.23, t);
         poli(dc, HIELO, [[0, 0.68], [1, 0.62], [1, 1], [0, 1]]);
-        grande(dc, 0.5, 0.13, "¡Cordada!", BLANCO, 0.7);
-        mini(dc, 0.5, 0.225, r["t"], BLANCO, 0.7);
+        normal(dc, 0.5, 0.13, "¡Cordada!", BLANCO, 0.6);
         color(dc, BLANCO);
         for (var i = 0; i <= 20; i++) {
             var f = i / 20.0;
@@ -707,12 +677,7 @@ class DueloView extends WatchUi.View {
         }
         heroe(dc, 0.30, 0.675, 0.0235, 0, t, 0);
         heroe(dc, 0.70, 0.665, 0.0235, 1, t + 0.6, 0);
-        normal(dc, 0.5, 0.765, "+40 m para los dos", NEGRO, 0.8);
-        if (r["p"] != null) {
-            mini(dc, 0.5, 0.835, "Mejora de ritmo", 0x0B4A63, 0.6);
-            mini(dc, 0.37, 0.90, r["p"][0], 0x007A52, 0.24);
-            mini(dc, 0.63, 0.90, r["p"][1], 0x0A62B8, 0.24);
-        }
+        normal(dc, 0.5, 0.80, "+40 m", 0x0B4A63, 0.4);
     }
 
     function drawCeremonia(dc, t) {
@@ -737,11 +702,9 @@ class DueloView extends WatchUi.View {
         }
         heroe(dc, 0.375, y2, 0.018, 1 - alto, t, g == -1 ? 0 : 1);
         heroe(dc, 0.627, 0.61, 0.0225, alto, t, 0);
-        var titulo = g == -1 ? "¡Semana empatada!" : (g == 0 ? "¡Semana para ti!" : "¡Semana para " + Config.RIVAL + "!");
-        normal(dc, 0.5, 0.15, titulo, BLANCO, 0.76);
-        mini(dc, 0.5, 0.225, r["v"][0] + " - " + r["v"][1], BLANCO, 0.4);
-        caja(dc, NEGRO, 0.18, 0.82, 0.64, 0.095, 0.047);
-        mini(dc, 0.5, 0.867, g == -1 ? "Hoy nadie paga" : (g == 0 ? "Te deben la apuesta" : "Pagas la apuesta"), BLANCO, 0.6);
+        var titulo = g == -1 ? "¡Empate!" : (g == 0 ? "¡Ganas tú!" : "¡Gana " + Config.RIVAL + "!");
+        normal(dc, 0.5, 0.15, titulo, BLANCO, 0.6);
+        mini(dc, 0.5, 0.225, g == -1 ? "Hoy nadie paga" : (g == 0 ? "Te deben la apuesta" : "Pagas la apuesta"), 0xC9E4FF, 0.6);
     }
 }
 
