@@ -1,46 +1,35 @@
 {
-  "semana": 52,
-  "desde": "2026-12-21",
-  "hasta": "2026-12-25",
+  "semana": 53,
+  "desde": "2026-12-28",
+  "hasta": "2027-01-01",
   "sesiones": [
     {
       "dia": "miercoles",
-      "fecha": "2026-12-23",
-      "nombre": "2 x AMRAP 17' parejas",
+      "fecha": "2026-12-30",
+      "nombre": "AMRAP 36' parejas",
       "parejas": true,
       "bloques": [
         {
-          "nombre": "Bloque A SKI",
+          "nombre": "AMRAP 36'",
           "timer": {
             "tipo": "amrap",
-            "duracion_s": 1020
-          },
-          "descanso_s": 60,
-          "ejercicios": [
-            "1000 m Ski repartido, el otro Farmer Hold",
-            "30 DB Push Press repartidas",
-            "20 Synchro Burpees",
-            "30 V-Ups repartidos"
-          ]
-        },
-        {
-          "nombre": "Bloque B ROW",
-          "timer": {
-            "tipo": "amrap",
-            "duracion_s": 1020
+            "duracion_s": 2160
           },
           "descanso_s": null,
           "ejercicios": [
-            "1000 m Row repartido, el otro Plank",
-            "30 DB Alternating Snatch repartidos",
-            "30 Wall Balls repartidos",
-            "350 m Run"
+            "500 m Row",
+            "20 m Sled Push",
+            "20 m Burpee Broad Jump",
+            "20 m Walking Lunges",
+            "500 m Ski",
+            "20 Box Jump Overs",
+            "40 Wall Balls"
           ]
         }
       ]
     }
   ],
   "dudas": [
-    "Miercoles: WOD por parejas creado con el usuario; '350 m Run' sin indicar si es juntos."
+    "Miercoles: '20 m push' interpretado como Sled Push; 'burpee salto' como Burpee Broad Jump."
   ]
 }
