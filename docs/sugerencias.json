@@ -1,168 +1,6 @@
 {
-  "actualizado": "2026-12-01",
+  "actualizado": "2027-01-01",
   "sugerencias": [
-    {
-      "nombre": "HYROX London",
-      "tipo": "hyrox",
-      "fecha": "2026-12-02",
-      "fecha_fin": "2026-12-06",
-      "lugar": "Londres",
-      "fuente": "https://hyrox.com/find-my-race/"
-    },
-    {
-      "nombre": "Bimbo Breakfast Run",
-      "tipo": "carrera",
-      "fecha": "2026-12-05",
-      "lugar": "València",
-      "distancia_km": 5,
-      "fuente": "https://carreras.fdmvalencia.es/es/calendario/",
-      "hora": "09:00",
-      "distancias": [
-        "5 km"
-      ]
-    },
-    {
-      "nombre": "Maratón València",
-      "tipo": "carrera",
-      "fecha": "2026-12-06",
-      "lugar": "València",
-      "distancia_km": 42.195,
-      "fuente": "https://carreras.fdmvalencia.es/es/calendario/",
-      "hora": "08:15",
-      "distancias": [
-        "42,2 km"
-      ]
-    },
-    {
-      "nombre": "HYROX Paris",
-      "tipo": "hyrox",
-      "fecha": "2026-12-12",
-      "fecha_fin": "2026-12-20",
-      "lugar": "París",
-      "fuente": "https://hyrox.com/find-my-race/"
-    },
-    {
-      "nombre": "Hybrid Day Vigo",
-      "tipo": "hybrid",
-      "fecha": "2026-12-12",
-      "fecha_fin": "2026-12-13",
-      "lugar": "Vigo",
-      "fuente": "https://hybrid-day.com/es/eventos/"
-    },
-    {
-      "nombre": "San Silvestre Pobla Farnals",
-      "tipo": "carrera",
-      "fecha": "2026-12-12",
-      "lugar": "La Pobla de Farnals",
-      "distancia_km": 5,
-      "distancias": [
-        "5 km"
-      ],
-      "hora": "19:30",
-      "fuente": "https://inscripciones.cronorunner.com/evento/xi-san-silvestre-solidaria-pobla-de-farnals"
-    },
-    {
-      "nombre": "Pas Ras al Port",
-      "tipo": "carrera",
-      "fecha": "2026-12-13",
-      "lugar": "València",
-      "distancia_km": 10,
-      "fuente": "https://carreras.fdmvalencia.es/es/calendario/",
-      "hora": "09:00",
-      "distancias": [
-        "10 km"
-      ]
-    },
-    {
-      "nombre": "Cursa de Nadal Bétera",
-      "tipo": "carrera",
-      "fecha": "2026-12-19",
-      "lugar": "Bétera",
-      "distancia_km": 5,
-      "distancias": [
-        "5 km"
-      ],
-      "hora": "19:30",
-      "fuente": "https://inscripciones.cronorunner.com/evento/xiv-cursa-de-nadal-de-betera",
-      "circuito": "Circuit Camp de Túria"
-    },
-    {
-      "nombre": "Sant Silvestre Almussafes",
-      "tipo": "carrera",
-      "fecha": "2026-12-19",
-      "lugar": "Almussafes",
-      "distancia_km": 5,
-      "distancias": [
-        "5 km"
-      ],
-      "hora": "19:00",
-      "fuente": "https://inscripciones.cronorunner.com/evento/ix-sant-silvestre-2026"
-    },
-    {
-      "nombre": "10K Foios",
-      "tipo": "carrera",
-      "fecha": "2026-12-20",
-      "lugar": "Foios",
-      "distancia_km": 10,
-      "distancias": [
-        "10 km"
-      ],
-      "hora": "11:00",
-      "fuente": "https://inscripciones.cronorunner.com/evento/xiii-foios-per-fibrosi-quistica",
-      "precio_desde": 7
-    },
-    {
-      "nombre": "San Silvestre Xirivella",
-      "tipo": "carrera",
-      "fecha": "2026-12-20",
-      "lugar": "Xirivella",
-      "distancia_km": 4.21,
-      "distancias": [
-        "4,2 km"
-      ],
-      "hora": "11:00",
-      "fuente": "https://inscripciones.cronorunner.com/evento/vi-sant-silvestre-ciutat-de-xirivella",
-      "precio_desde": 0
-    },
-    {
-      "nombre": "Sansil Trail",
-      "tipo": "carrera",
-      "fecha": "2026-12-20",
-      "lugar": "Calles",
-      "distancia_km": 11.6,
-      "distancias": [
-        "11,6 km trail"
-      ],
-      "hora": "11:00",
-      "fuente": "https://inscripciones.cronorunner.com/evento/xi-sansil-trail",
-      "precio_desde": 16
-    },
-    {
-      "nombre": "San Silvestre Torrent",
-      "tipo": "carrera",
-      "fecha": "2026-12-29",
-      "lugar": "Torrent",
-      "distancia_km": 3.08,
-      "distancias": [
-        "3,1 km"
-      ],
-      "hora": "21:00",
-      "fuente": "https://inscripciones.cronorunner.com/evento/xvii-san-silvetre-solidaria-ciutat-de-torrent",
-      "precio_desde": 1
-    },
-    {
-      "nombre": "San Silvestre Alginet",
-      "tipo": "carrera",
-      "fecha": "2026-12-31",
-      "lugar": "Alginet",
-      "distancia_km": 5,
-      "distancias": [
-        "5 km"
-      ],
-      "hora": "19:00",
-      "fuente": "https://inscripciones.cronorunner.com/evento/14-sant-silvestre-solidaria-alginet",
-      "precio_desde": 3
-    },
     {
       "nombre": "6K Falla El Rabal",
       "tipo": "carrera",
@@ -181,7 +19,23 @@
       "tipo": "hybrid",
       "fecha": "2027-01-23",
       "lugar": "Aveiro",
-      "fuente": "https://hybrid-day.com/es/eventos/"
+      "fuente": "https://hybrid-day.com/es/eventos/",
+      "fecha_fin": "2027-01-24"
+    },
+    {
+      "nombre": "Gran Fons Raimon Soria",
+      "tipo": "carrera",
+      "fecha": "2027-01-24",
+      "lugar": "Turís",
+      "distancia_km": 15.9,
+      "distancias": [
+        "15,9 km",
+        "8,6 km"
+      ],
+      "hora": "11:30",
+      "fuente": "https://inscripciones.cronorunner.com/evento/xxi-gran-fons-raimon-soria-turis",
+      "precio_desde": 8,
+      "circuito": "Circuit Caixa Popular Ribera De Xúquer"
     },
     {
       "nombre": "Trail 3 Pics Les Rodanes",
@@ -206,6 +60,19 @@
       "fuente": "https://hyrox.com/find-my-race/"
     },
     {
+      "nombre": "8K Sant Antoni Fortaleny",
+      "tipo": "carrera",
+      "fecha": "2027-01-31",
+      "lugar": "Fortaleny",
+      "distancia_km": 8,
+      "distancias": [
+        "8 km"
+      ],
+      "hora": "11:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/ii-8k-sant-antoni-de-fortaleny",
+      "precio_desde": 3
+    },
+    {
       "nombre": "HYROX Toulouse",
       "tipo": "hyrox",
       "fecha": "2027-02-03",
@@ -216,7 +83,7 @@
     {
       "nombre": "HYROX Bilbao",
       "tipo": "hyrox",
-      "fecha": "2027-02-06",
+      "fecha": "2027-02-05",
       "fecha_fin": "2027-02-07",
       "lugar": "Bilbao",
       "fuente": "https://hyrox.com/find-my-race/"
@@ -235,6 +102,32 @@
       "hora": "10:00",
       "fuente": "https://inscripciones.cronorunner.com/evento/carrera-lusitania",
       "precio_desde": 16
+    },
+    {
+      "nombre": "10K Albal",
+      "tipo": "carrera",
+      "fecha": "2027-02-14",
+      "lugar": "Albal",
+      "distancia_km": 10,
+      "distancias": [
+        "10 km"
+      ],
+      "hora": "10:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/xvi-10k-albal-por-esa-sonrisa",
+      "circuito": "Circuit Solidari El Corte Inglés Parc Natural de l’Albufera"
+    },
+    {
+      "nombre": "Carrera Popular Pedralba",
+      "tipo": "carrera",
+      "fecha": "2027-02-28",
+      "lugar": "Pedralba",
+      "distancia_km": 10,
+      "distancias": [
+        "10 km",
+        "5 km"
+      ],
+      "hora": "10:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/xvii-carrera-popular-parque-natural-del-turia"
     },
     {
       "nombre": "HYROX Madrid",
@@ -269,6 +162,26 @@
       "fuente": "https://hyrox.com/find-my-race/"
     },
     {
+      "nombre": "10K Ciutat de Picassent",
+      "tipo": "carrera",
+      "fecha": "2027-04-10",
+      "lugar": "Picassent",
+      "distancia_km": 10,
+      "distancias": [
+        "10 km"
+      ],
+      "hora": "11:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/viii-10k-ciutat-de-picassent",
+      "circuito": "Circuit Solidari El Corte Inglés Parc Natural de l’Albufera"
+    },
+    {
+      "nombre": "Hybrid Day Sevilla",
+      "tipo": "hybrid",
+      "fecha": "2027-04-10",
+      "lugar": "Sevilla",
+      "fuente": "https://hybrid-day.com/es/eventos/"
+    },
+    {
       "nombre": "HYROX Málaga",
       "tipo": "hyrox",
       "fecha": "2027-04-15",
@@ -277,12 +190,77 @@
       "fuente": "https://hyrox.com/find-my-race/"
     },
     {
+      "nombre": "10K Via Materal Sueca",
+      "tipo": "carrera",
+      "fecha": "2027-04-24",
+      "lugar": "Sueca",
+      "distancia_km": 10,
+      "distancias": [
+        "10 km"
+      ],
+      "hora": "11:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/vii-10k-via-materal-ciutat-de-sueca",
+      "circuito": "Circuit Solidari El Corte Inglés Parc Natural de l’Albufera"
+    },
+    {
+      "nombre": "Mitja Marató Alcàsser",
+      "tipo": "carrera",
+      "fecha": "2027-05-08",
+      "lugar": "Alcàsser",
+      "distancia_km": 21,
+      "distancias": [
+        "21 km"
+      ],
+      "hora": "21:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/45-mitja-marato-alcasser",
+      "precio_desde": 18
+    },
+    {
       "nombre": "HYROX Lyon",
       "tipo": "hyrox",
       "fecha": "2027-05-12",
       "fecha_fin": "2027-05-16",
       "lugar": "Lyon",
       "fuente": "https://hyrox.com/find-my-race/"
+    },
+    {
+      "nombre": "10K Ciutat de Silla",
+      "tipo": "carrera",
+      "fecha": "2027-05-16",
+      "lugar": "Silla",
+      "distancia_km": 10,
+      "distancias": [
+        "10 km"
+      ],
+      "hora": "11:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/iii-10k-ciutat-de-silla",
+      "circuito": "Circuit Solidari El Corte Inglés Parc Natural de l’Albufera"
+    },
+    {
+      "nombre": "Volta a Peu El Perelló",
+      "tipo": "carrera",
+      "fecha": "2027-06-13",
+      "lugar": "El Perelló",
+      "distancia_km": 8,
+      "distancias": [
+        "8 km"
+      ],
+      "hora": "11:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/iii-volta-a-peu-el-perello",
+      "circuito": "Circuit Solidari El Corte Inglés Parc Natural de l’Albufera"
+    },
+    {
+      "nombre": "Volta a Peu Almussafes",
+      "tipo": "carrera",
+      "fecha": "2027-06-19",
+      "lugar": "Almussafes",
+      "distancia_km": 8,
+      "distancias": [
+        "8 km"
+      ],
+      "hora": "11:00",
+      "fuente": "https://inscripciones.cronorunner.com/evento/xxxviii-volta-a-peu-almussafes",
+      "circuito": "Circuit Solidari El Corte Inglés Parc Natural de l’Albufera"
     }
   ]
 }

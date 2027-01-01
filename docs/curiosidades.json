@@ -1,192 +1,6 @@
 {
-  "actualizado": "2026-12-01",
+  "actualizado": "2027-01-01",
   "curiosidades": [
-    {
-      "fecha": "2026-12-01",
-      "tema": "Espacio",
-      "titulo": "El rey de las lunas",
-      "texto": "Saturno es el planeta con más lunas conocidas: más de 140, y siguen apareciendo nuevas."
-    },
-    {
-      "fecha": "2026-12-02",
-      "tema": "Tecnología",
-      "titulo": "El primer bug",
-      "texto": "En 1947 se encontró una polilla atrapada en el ordenador Harvard Mark II. Se pegó en el cuaderno como el primer «bug» documentado."
-    },
-    {
-      "fecha": "2026-12-03",
-      "tema": "Animales",
-      "titulo": "Dormir de la mano",
-      "texto": "Las nutrias marinas a veces duermen agarradas de las patas para que la corriente no las separe."
-    },
-    {
-      "fecha": "2026-12-04",
-      "tema": "Geografía",
-      "titulo": "Once horas",
-      "texto": "Rusia tiene 11 husos horarios: cuando en Kaliningrado es mediodía, en Kamchatka ya son las diez de la noche."
-    },
-    {
-      "fecha": "2026-12-05",
-      "tema": "Ciencia",
-      "titulo": "Más caliente que el Sol",
-      "texto": "Un rayo puede calentar el aire a unos 30.000 °C, unas cinco veces la temperatura de la superficie del Sol."
-    },
-    {
-      "fecha": "2026-12-06",
-      "tema": "Valencia",
-      "titulo": "Maratón rápida",
-      "texto": "La Maratón de Valencia es una de las más rápidas del mundo por su recorrido llano y el clima suave de diciembre."
-    },
-    {
-      "fecha": "2026-12-07",
-      "tema": "Historia",
-      "titulo": "Napoleón no era bajito",
-      "texto": "Napoleón medía alrededor de 1,69 m, normal para su época. El mito viene de confundir pulgadas francesas e inglesas."
-    },
-    {
-      "fecha": "2026-12-08",
-      "tema": "Animales",
-      "titulo": "Buceadores",
-      "texto": "Los pingüinos emperador pueden bucear a más de 500 metros de profundidad y aguantar más de 20 minutos."
-    },
-    {
-      "fecha": "2026-12-09",
-      "tema": "Lenguaje",
-      "titulo": "De dónde viene OK",
-      "texto": "«OK» se popularizó en Boston en 1839 como broma: abreviatura de «oll korrect», una forma mal escrita de «all correct»."
-    },
-    {
-      "fecha": "2026-12-10",
-      "tema": "Cuerpo",
-      "titulo": "Brillamos",
-      "texto": "El cuerpo humano emite una luz muy débil por reacciones químicas de las células, pero es mil veces menos de lo que el ojo puede ver."
-    },
-    {
-      "fecha": "2026-12-11",
-      "tema": "Espacio",
-      "titulo": "16 amaneceres",
-      "texto": "La Estación Espacial da una vuelta a la Tierra cada 90 minutos: su tripulación ve unos 16 amaneceres al día."
-    },
-    {
-      "fecha": "2026-12-12",
-      "tema": "Ciencia",
-      "titulo": "El vidrio no fluye",
-      "texto": "Las vidrieras antiguas son más gruesas abajo por cómo se fabricaban, no porque el vidrio fluya como un líquido."
-    },
-    {
-      "fecha": "2026-12-13",
-      "tema": "Animales",
-      "titulo": "Siete vértebras",
-      "texto": "Las jirafas tienen siete vértebras en el cuello, las mismas que tú. Eso sí, cada una mide hasta 25 cm."
-    },
-    {
-      "fecha": "2026-12-14",
-      "tema": "Valencia",
-      "titulo": "Universidad de 1499",
-      "texto": "La Universitat de València se fundó en 1499. Es una de las universidades más antiguas de España."
-    },
-    {
-      "fecha": "2026-12-15",
-      "tema": "Tecnología",
-      "titulo": "Códigos QR",
-      "texto": "El código QR lo inventó en 1994 la empresa japonesa Denso Wave para seguir piezas en las fábricas de coches."
-    },
-    {
-      "fecha": "2026-12-16",
-      "tema": "Geografía",
-      "titulo": "El punto más bajo",
-      "texto": "La orilla del mar Muerto está a más de 400 m bajo el nivel del mar: es el punto más bajo de tierra firme."
-    },
-    {
-      "fecha": "2026-12-17",
-      "tema": "Animales",
-      "titulo": "Cuervos rencorosos",
-      "texto": "Los cuervos reconocen caras humanas y recuerdan durante años a quien los molestó. Incluso avisan a otros cuervos."
-    },
-    {
-      "fecha": "2026-12-18",
-      "tema": "Espacio",
-      "titulo": "Descubierto con lápiz",
-      "texto": "Neptuno se descubrió en 1846 gracias a cálculos matemáticos antes de verlo: se buscó donde decían las cuentas y allí estaba."
-    },
-    {
-      "fecha": "2026-12-19",
-      "tema": "Cuerpo",
-      "titulo": "Olores y recuerdos",
-      "texto": "El olfato está muy conectado con las zonas del cerebro de la memoria y las emociones: por eso un olor te transporta a otra época."
-    },
-    {
-      "fecha": "2026-12-20",
-      "tema": "Comida",
-      "titulo": "Bayas por sorpresa",
-      "texto": "En botánica, la fresa no es una baya, pero el plátano, el tomate y la berenjena sí lo son."
-    },
-    {
-      "fecha": "2026-12-21",
-      "tema": "Espacio",
-      "titulo": "Solsticio",
-      "texto": "Hoy es el solsticio de invierno: la noche más larga del año en el hemisferio norte. Desde mañana los días crecen."
-    },
-    {
-      "fecha": "2026-12-22",
-      "tema": "Historia",
-      "titulo": "El Gordo",
-      "texto": "El Sorteo de Navidad se celebra desde 1812, cuando se creó en Cádiz. Es una de las loterías más antiguas del mundo."
-    },
-    {
-      "fecha": "2026-12-23",
-      "tema": "Animales",
-      "titulo": "Visión ultravioleta",
-      "texto": "Los renos ven la luz ultravioleta, algo muy útil para distinguir líquenes y depredadores en la nieve del Ártico."
-    },
-    {
-      "fecha": "2026-12-24",
-      "tema": "Historia",
-      "titulo": "Tregua de Navidad",
-      "texto": "En la Navidad de 1914, soldados británicos y alemanes dejaron de luchar en varios puntos del frente y salieron a saludarse."
-    },
-    {
-      "fecha": "2026-12-25",
-      "tema": "Espacio",
-      "titulo": "Villancico en órbita",
-      "texto": "«Jingle Bells» fue la primera canción tocada en el espacio: en 1965, con una armónica a bordo de la Gemini 6."
-    },
-    {
-      "fecha": "2026-12-26",
-      "tema": "Ciencia",
-      "titulo": "Seis brazos",
-      "texto": "Los copos de nieve casi siempre tienen seis brazos por la estructura hexagonal del hielo, pero no hay dos iguales."
-    },
-    {
-      "fecha": "2026-12-27",
-      "tema": "Animales",
-      "titulo": "Un corazón enorme",
-      "texto": "El corazón de una ballena azul puede pesar unos 180 kg y su latido se detecta a kilómetros bajo el agua."
-    },
-    {
-      "fecha": "2026-12-28",
-      "tema": "Historia",
-      "titulo": "Santos Inocentes",
-      "texto": "El Día de los Inocentes recuerda la matanza de niños que, según el Evangelio, ordenó Herodes. Con los siglos se convirtió en día de bromas."
-    },
-    {
-      "fecha": "2026-12-29",
-      "tema": "Geografía",
-      "titulo": "País de lagos",
-      "texto": "Canadá tiene más lagos que el resto del mundo junto: alrededor del 60 % de los lagos del planeta."
-    },
-    {
-      "fecha": "2026-12-30",
-      "tema": "Tecnología",
-      "titulo": "La primera web",
-      "texto": "La primera página web de la historia, creada por Tim Berners-Lee en el CERN, sigue en línea en info.cern.ch."
-    },
-    {
-      "fecha": "2026-12-31",
-      "tema": "Tradición",
-      "titulo": "Las doce uvas",
-      "texto": "Las uvas de Nochevieja se popularizaron a principios del siglo XX. Una explicación habla de un excedente de uva en 1909."
-    },
     {
       "fecha": "2027-01-01",
       "tema": "Tradición",
@@ -372,6 +186,174 @@
       "tema": "Lenguaje",
       "titulo": "Enero viene de Jano",
       "texto": "«Enero» viene del latín Ianuarius, mes de Jano, dios romano de las puertas y los comienzos, que se representaba con dos caras."
+    },
+    {
+      "fecha": "2027-02-01",
+      "tema": "Lenguaje",
+      "titulo": "Febrero, mes de purificar",
+      "texto": "«Febrero» viene del latín februarius, de las Februa, fiestas romanas de purificación. Era el último mes del calendario romano más antiguo."
+    },
+    {
+      "fecha": "2027-02-02",
+      "tema": "Tradición",
+      "titulo": "La Candelaria",
+      "texto": "El 2 de febrero se celebra la Candelaria, 40 días después de Navidad. En EE. UU. y Canadá coincide con el Día de la Marmota, una tradición para adivinar el fin del invierno."
+    },
+    {
+      "fecha": "2027-02-03",
+      "tema": "Espacio",
+      "titulo": "Luna 9 toca la Luna",
+      "texto": "El 3 de febrero de 1966 la sonda soviética Luna 9 hizo el primer aterrizaje suave en la Luna y envió las primeras fotos desde su superficie."
+    },
+    {
+      "fecha": "2027-02-04",
+      "tema": "Tecnología",
+      "titulo": "Nace Facebook",
+      "texto": "El 4 de febrero de 2004 se lanzó «TheFacebook» desde una residencia de la Universidad de Harvard. Hoy su empresa matriz, Meta, tiene miles de millones de usuarios."
+    },
+    {
+      "fecha": "2027-02-05",
+      "tema": "Animales",
+      "titulo": "Pulpos con tres corazones",
+      "texto": "Los pulpos tienen tres corazones y sangre azul por la hemocianina, una proteína con cobre. Dos corazones bombean a las branquias y el tercero al resto del cuerpo."
+    },
+    {
+      "fecha": "2027-02-06",
+      "tema": "Cuerpo",
+      "titulo": "Huesos de bebé",
+      "texto": "Un bebé nace con unos 300 huesos (cifra aproximada), y muchos se fusionan al crecer. Un adulto tiene 206."
+    },
+    {
+      "fecha": "2027-02-07",
+      "tema": "Geografía",
+      "titulo": "Un país de islas",
+      "texto": "Indonesia es el mayor archipiélago del mundo. Se habla de más de 17.000 islas, aunque la cifra exacta depende del criterio de recuento."
+    },
+    {
+      "fecha": "2027-02-08",
+      "tema": "Comida",
+      "titulo": "Turrón de Xixona",
+      "texto": "El turrón blando de Xixona (Alicante) tiene Indicación Geográfica Protegida y se elabora con almendra, miel, azúcar y clara de huevo."
+    },
+    {
+      "fecha": "2027-02-09",
+      "tema": "Tradición",
+      "titulo": "Martes de Carnaval",
+      "texto": "El 9 de febrero de 2027 es martes de Carnaval. Mañana, miércoles de Ceniza, empieza la Cuaresma, que esta vez termina con la Pascua del 28 de marzo."
+    },
+    {
+      "fecha": "2027-02-10",
+      "tema": "Tecnología",
+      "titulo": "Deep Blue contra Kasparov",
+      "texto": "El 10 de febrero de 1996 el ordenador Deep Blue ganó una partida al campeón Kaspárov con ritmo de torneo, la primera vez. Aun así, Kaspárov ganó aquel match por 4-2."
+    },
+    {
+      "fecha": "2027-02-11",
+      "tema": "Ciencia",
+      "titulo": "Ondas gravitacionales",
+      "texto": "El 11 de febrero de 2016, el observatorio LIGO anunció la primera detección directa de ondas gravitacionales, creadas por la fusión de dos agujeros negros."
+    },
+    {
+      "fecha": "2027-02-12",
+      "tema": "Historia",
+      "titulo": "Darwin y Lincoln",
+      "texto": "El 12 de febrero de 1809 nacieron el naturalista Charles Darwin y el presidente estadounidense Abraham Lincoln, el mismo día y en lados distintos del Atlántico."
+    },
+    {
+      "fecha": "2027-02-13",
+      "tema": "Tecnología",
+      "titulo": "Día de la Radio",
+      "texto": "El 13 de febrero es el Día Mundial de la Radio, proclamado por la UNESCO y celebrado desde 2012. Es un medio que sigue llegando a zonas sin internet."
+    },
+    {
+      "fecha": "2027-02-14",
+      "tema": "Tradición",
+      "titulo": "San Valentín",
+      "texto": "El 14 de febrero honra a san Valentín desde el siglo V. Su vínculo con el amor romántico se suele atribuir a la poesía medieval, como la de Chaucer, en el siglo XIV."
+    },
+    {
+      "fecha": "2027-02-15",
+      "tema": "Animales",
+      "titulo": "Cuello de jirafa",
+      "texto": "Las jirafas tienen 7 vértebras cervicales, igual que casi todos los mamíferos, incluidos los humanos, pero cada una puede medir más de 25 cm."
+    },
+    {
+      "fecha": "2027-02-16",
+      "tema": "Valencia",
+      "titulo": "Mercado Central",
+      "texto": "El Mercado Central de València es un edificio modernista terminado en 1928 y uno de los mayores mercados de productos frescos de Europa."
+    },
+    {
+      "fecha": "2027-02-17",
+      "tema": "Geografía",
+      "titulo": "Monte Fuji",
+      "texto": "El Fuji mide 3.776 m y es la montaña más alta de Japón. Es un volcán activo: su última erupción fue en 1707."
+    },
+    {
+      "fecha": "2027-02-18",
+      "tema": "Espacio",
+      "titulo": "Plutón descubierto",
+      "texto": "El 18 de febrero de 1930 Clyde Tombaugh descubrió Plutón en el observatorio Lowell. En 2006 la Unión Astronómica Internacional lo reclasificó como planeta enano."
+    },
+    {
+      "fecha": "2027-02-19",
+      "tema": "Ciencia",
+      "titulo": "Copérnico",
+      "texto": "Nicolás Copérnico nació el 19 de febrero de 1473. Su obra de 1543 propuso un modelo del sistema planetario con el Sol en el centro."
+    },
+    {
+      "fecha": "2027-02-20",
+      "tema": "Espacio",
+      "titulo": "Glenn orbita la Tierra",
+      "texto": "El 20 de febrero de 1962 John Glenn fue el primer estadounidense en orbitar la Tierra: tres vueltas en unas cinco horas a bordo del Friendship 7."
+    },
+    {
+      "fecha": "2027-02-21",
+      "tema": "Lenguaje",
+      "titulo": "Lengua materna",
+      "texto": "El 21 de febrero es el Día Internacional de la Lengua Materna, proclamado por la UNESCO en 1999. Se estima que hay unas 7.000 lenguas en el mundo."
+    },
+    {
+      "fecha": "2027-02-22",
+      "tema": "Cuerpo",
+      "titulo": "Córnea sin vasos",
+      "texto": "La córnea no tiene vasos sanguíneos: recibe el oxígeno del aire y los nutrientes del humor acuoso y las lágrimas, lo que ayuda a que sea transparente."
+    },
+    {
+      "fecha": "2027-02-23",
+      "tema": "Animales",
+      "titulo": "Ballena azul",
+      "texto": "La ballena azul es el mayor animal conocido: puede superar los 25 metros y las 100 toneladas. Su alimento principal es el krill, pequeños crustáceos."
+    },
+    {
+      "fecha": "2027-02-24",
+      "tema": "Comida",
+      "titulo": "Horchata de chufa",
+      "texto": "La horchata valenciana se hace con chufa, un tubérculo cultivado sobre todo en l'Horta Nord. La Denominación de Origen Chufa de Valencia la protege."
+    },
+    {
+      "fecha": "2027-02-25",
+      "tema": "Deporte",
+      "titulo": "Cassius Clay campeón",
+      "texto": "El 25 de febrero de 1964 Cassius Clay, que pronto sería Muhammad Ali, ganó el título mundial de los pesos pesados al vencer a Sonny Liston."
+    },
+    {
+      "fecha": "2027-02-26",
+      "tema": "Cuerpo",
+      "titulo": "Alvéolos pulmonares",
+      "texto": "Se estima que los pulmones tienen unos 300 millones de alvéolos, con una superficie de intercambio de gases de unos 70 m², según cálculos habituales."
+    },
+    {
+      "fecha": "2027-02-27",
+      "tema": "Geografía",
+      "titulo": "Mar Muerto",
+      "texto": "El Mar Muerto está a unos 430 m bajo el nivel del mar, la superficie terrestre más baja, y su nivel desciende cada año."
+    },
+    {
+      "fecha": "2027-02-28",
+      "tema": "Ciencia",
+      "titulo": "El secreto de la vida",
+      "texto": "Según la tradición, el 28 de febrero de 1953 Crick y Watson anunciaron en un pub haber hallado la estructura del ADN. El artículo salió en «Nature» en abril."
     }
   ]
 }
